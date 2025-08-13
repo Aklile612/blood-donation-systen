@@ -45,6 +45,7 @@
                 type="email"
                 required
                 placeholder="staff@bloodbank.org"
+                autocomplete="email"
                 class="w-full pl-12 pr-4 h-12 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all outline-none"
               />
             </div>
@@ -58,6 +59,7 @@
               <input
                 v-model="form.password"
                 :type="showPassword ? 'text' : 'password'"
+                autocomplete="current-password"
                 required
                 placeholder="••••••••"
                 class="w-full pl-12 pr-12 h-12 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all outline-none"
