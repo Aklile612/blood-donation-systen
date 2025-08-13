@@ -52,3 +52,4 @@
 <!-- feat: add password strength indicator to login 2 -->
 <!-- feat: add password strength indicator to login 3 -->
 <!-- feat: add password strength indicator to login 4 -->
+<!-- feat: add password strength indicator to login 5 -->
