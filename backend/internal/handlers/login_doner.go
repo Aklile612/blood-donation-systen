@@ -35,20 +35,20 @@ func LoginDonerHandler(c *gin.Context){
 		return
 	}
 	if user.Role != "donor"{
-		c.JSON(http.StatusForbidden,gin.H{"error":"only doners can log in"})
+		c.JSON(http.StatusForbidden,gin.H{"error":"only donors can log in"})
 		return
 	}
 	if !auth.CheckPassword(req.Password,user.PasswordHash){
-		c.JSON(http.StatusUnauthorized,gin.H{"error":"invalid passoword"})
+		c.JSON(http.StatusUnauthorized,gin.H{"error":"invalid password"})
 		return
 	}
 
-	doners,err:=graphql.GetDonerByID(user.ID)
+	donor,err:=graphql.GetDonerByID(user.ID)
 	if err != nil {
 		c.JSON(http.StatusInternalServerError, gin.H{"error": "Failed to fetch donor profile"})
 		return
 	}
-	if doners.ID == "" {
+	if donor.ID == "" {
     c.JSON(http.StatusNotFound, gin.H{"error": "Donor profile not found"})
     return
 	}
@@ -57,6 +57,6 @@ func LoginDonerHandler(c *gin.Context){
 		c.JSON(http.StatusInternalServerError,gin.H{"error":"error creating token"})
 		return
 	}
-	c.JSON(http.StatusOK,gin.H{"message":"user sucessfully loged In","token":token,"user":user,"doner":doners})
+	c.JSON(http.StatusOK,gin.H{"message":"user successfully logged in","token":token,"user":user,"doner":donor})
 
 }
