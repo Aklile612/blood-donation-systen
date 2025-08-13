@@ -55,3 +55,4 @@
 <!-- feat: add password strength indicator to login 5 -->
 <!-- feat: add password strength indicator to login 6 -->
 <!-- feat: add password strength indicator to login 7 -->
+<!-- feat: add password strength indicator to login 8 -->
