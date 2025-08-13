@@ -49,3 +49,4 @@
 /* frontend tweak 14 */
 /* frontend tweak 15 */
 <!-- feat: add password strength indicator to login 1 -->
+<!-- feat: add password strength indicator to login 2 -->
