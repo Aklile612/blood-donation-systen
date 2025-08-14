@@ -169,7 +169,7 @@
     </main>
 
     <footer class="py-8 px-10 border-t border-primary/5 bg-white dark:bg-background-dark/50 text-center">
-      <p class="text-slate-400 text-sm font-medium">© 2026 Blood Donation System. All rights reserved.</p>
+      <p class="text-slate-400 text-sm font-medium">&copy; {{ new Date().getFullYear() }} Blood Donation System. All rights reserved.</p>
     </footer>
   </div>
 </template>
