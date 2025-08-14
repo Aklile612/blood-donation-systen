@@ -55,7 +55,7 @@ func InsertUser(fullName, email, password, role string, phoneNumber string) (mod
 	return resp.InsertUser, err
 }
 
-func InserDoner(userID, faydaID, bloodType, dob, address, lastDonation string) (models.Donor, error) {
+func InsertDonor(userID, faydaID, bloodType, dob, address, lastDonation string) (models.Donor, error) {
 	adminSecret := config.LoadADMINSecret()
 
 	dobTime, err := time.Parse("2006-01-02", dob)
@@ -110,7 +110,7 @@ func InserDoner(userID, faydaID, bloodType, dob, address, lastDonation string) (
 	req.Header.Set("x-hasura-admin-secret", string(adminSecret))
 
 	var resp struct {
-		InserDoner models.Donor `json:"insert_donors_one"`
+		InsertDonor models.Donor `json:"insert_donors_one"`
 	}
 
 	err = Client.Run(context.Background(), req, &resp)
@@ -118,5 +118,5 @@ func InserDoner(userID, faydaID, bloodType, dob, address, lastDonation string) (
 		return models.Donor{}, err
 	}
 
-	return resp.InserDoner, nil
+	return resp.InsertDonor, nil
 }

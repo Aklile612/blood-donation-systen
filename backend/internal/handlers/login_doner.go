@@ -43,7 +43,7 @@ func LoginDonerHandler(c *gin.Context){
 		return
 	}
 
-	donor,err:=graphql.GetDonerByID(user.ID)
+	donor,err:=graphql.GetDonorByID(user.ID)
 	if err != nil {
 		c.JSON(http.StatusInternalServerError, gin.H{"error": "Failed to fetch donor profile"})
 		return

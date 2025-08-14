@@ -31,7 +31,7 @@ func RegisterDonerHandler(c *gin.Context) {
 	hashedPassword, err := auth.HashPassword(req.Password)
 
 	if err != nil {
-		c.JSON(http.StatusInternalServerError, gin.H{"error": "error hashing error"})
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "error hashing password"})
 		return
 	}
 	user, err := graphql.InsertUser(req.FullName, req.Email, hashedPassword, "donor", req.PhoneNumber)
@@ -44,7 +44,7 @@ func RegisterDonerHandler(c *gin.Context) {
 		c.JSON(http.StatusInternalServerError, gin.H{"error": "user ID is empty"})
 		return
 	}
-	doner, err := graphql.InserDoner(user.ID, req.FaydaID, req.BloodType, req.DateOfBirth, req.Address, req.LastDonationDate)
+	donor, err := graphql.InsertDonor(user.ID, req.FaydaID, req.BloodType, req.DateOfBirth, req.Address, req.LastDonationDate)
 
 	if err != nil {
 		c.JSON(http.StatusInternalServerError, gin.H{"error": "error saving doner", "details": err.Error()})

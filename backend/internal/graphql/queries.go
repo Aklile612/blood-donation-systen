@@ -75,7 +75,7 @@ func GetUserByID(ID string) (models.User, error) {
 
 
 
-func GetDonerByID(userID  string)(models.Donor,error){
+func GetDonorByID(userID  string)(models.Donor,error){
 	var adminSecret=config.LoadADMINSecret()
 
 	req:= hasura.NewRequest(`
@@ -95,7 +95,7 @@ func GetDonerByID(userID  string)(models.Donor,error){
 	req.Header.Set("x-hasura-admin-secret", string(adminSecret))
 
 	var resp struct{
-		Doners  []models.Donor  `json:"donors"`
+		Donors  []models.Donor  `json:"donors"`
 	}
 
 	err:= Client.Run(context.Background(),req,&resp)
@@ -103,11 +103,11 @@ func GetDonerByID(userID  string)(models.Donor,error){
 	if err!= nil{
 		return models.Donor{},err
 	}
-	if len(resp.Doners) == 0 {
-        return models.Donor{}, nil // return empty donor if not found
+	if len(resp.Donors) == 0 {
+        return models.Donor{}, nil
     }
 
-	return resp.Doners[0],nil
+	return resp.Donors[0],nil
 }
 
 func GetStaffWorkplace(userID string) (string, error) {

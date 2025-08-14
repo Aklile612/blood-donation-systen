@@ -26,7 +26,7 @@ func StartDonorElgiblityCron(){
 		}
 
 		for _,donor:= range donors{
-			donorData,err := graphql.GetDonerByID(donor.UserID)
+			donorData,err := graphql.GetDonorByID(donor.UserID)
 
 			if err != nil{
 				continue
