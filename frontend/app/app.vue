@@ -59,3 +59,4 @@
 <!-- feat: add password strength indicator to login 9 -->
 <!-- feat: add password strength indicator to login 10 -->
 <!-- refactor: extract form input into reusable component 1 -->
+<!-- refactor: extract form input into reusable component 2 -->
