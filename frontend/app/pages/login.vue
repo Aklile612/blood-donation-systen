@@ -64,6 +64,7 @@
                 :disabled="loading"
                 class="w-full h-14 bg-primary text-white font-bold rounded-lg hover:bg-primary/90 shadow-lg shadow-primary/20 transition-all text-lg disabled:opacity-50"
               >
+                <span v-if="loading" class="inline-block w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin mr-2"></span>
                 {{ loading ? 'Signing in...' : 'Sign In' }}
               </button>
             </div>

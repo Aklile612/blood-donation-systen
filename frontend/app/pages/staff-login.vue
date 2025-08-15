@@ -105,7 +105,7 @@
     
     <footer class="w-full py-8 border-t border-slate-100 dark:border-slate-800 bg-white dark:bg-background-dark">
       <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-4">
-        <p class="text-sm text-slate-400">© 2026 Blood Bank System. All rights reserved.</p>
+        <p class="text-sm text-slate-400">&copy; {{ new Date().getFullYear() }} Blood Bank System. All rights reserved.</p>
         <div class="flex items-center gap-6">
           <a class="text-xs text-slate-400 hover:text-primary transition-colors cursor-pointer">Privacy Policy</a>
           <a class="text-xs text-slate-400 hover:text-primary transition-colors cursor-pointer">Terms of Service</a>
