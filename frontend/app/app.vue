@@ -63,3 +63,4 @@
 <!-- refactor: extract form input into reusable component 3 -->
 <!-- refactor: extract form input into reusable component 4 -->
 <!-- refactor: extract form input into reusable component 5 -->
+<!-- refactor: extract form input into reusable component 6 -->
