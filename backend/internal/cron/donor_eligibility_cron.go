@@ -13,7 +13,7 @@ import (
 
 
 
-func StartDonorElgiblityCron(){
+func StartDonorEligibilityCron(){
 	c:= cron.New()
 
 	c.AddFunc("0 9 */2 * *",func ()  {

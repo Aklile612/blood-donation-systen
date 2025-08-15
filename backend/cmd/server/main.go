@@ -19,9 +19,8 @@ import (
 
 func main() {
 	config.LoadEnv()
-	config.LoadEnv()
 
-	cron.StartDonorElgiblityCron()
+	cron.StartDonorEligibilityCron()
 	fmt.Println("END_POINT from os.Getenv:", os.Getenv("END_POINT"))
 	endpoint := string(config.LoadHasuraUrl())
 	fmt.Println("Loaded END_POINT from config.ENDPoint():", endpoint)
