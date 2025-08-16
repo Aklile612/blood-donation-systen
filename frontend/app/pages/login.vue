@@ -70,6 +70,10 @@
               Don't have an account?
               <NuxtLink to="/register" class="text-primary font-bold hover:underline">Register here</NuxtLink>
             </p>
+            <p class="text-center text-sm text-slate-500 mt-2">
+              Staff?
+              <NuxtLink to="/staff-login" class="text-primary font-bold hover:underline">Staff Login</NuxtLink>
+            </p>
           </form>
         </div>
       </div>
