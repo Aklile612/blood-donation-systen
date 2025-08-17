@@ -84,3 +84,4 @@
 <!-- feat: add remember me checkbox to login form 4 -->
 <!-- feat: add remember me checkbox to login form 5 -->
 <!-- feat: add remember me checkbox to login form 6 -->
+<!-- feat: add remember me checkbox to login form 7 -->
