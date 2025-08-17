@@ -23,6 +23,10 @@ export default defineNuxtConfig({
   app: {
     head: {
       title: 'BloodLink - Blood Donation System',
+      meta: [
+        { name: 'description', content: 'Blood donation management platform connecting donors, blood banks, and hospitals.' },
+        { name: 'viewport', content: 'width=device-width, initial-scale=1' },
+      ],
       link: [
         {
           rel: 'icon',
