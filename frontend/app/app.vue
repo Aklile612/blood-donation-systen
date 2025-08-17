@@ -79,3 +79,4 @@
 <!-- style: add dark mode transitions to form elements 9 -->
 <!-- style: add dark mode transitions to form elements 10 -->
 <!-- feat: add remember me checkbox to login form 1 -->
+<!-- feat: add remember me checkbox to login form 2 -->
