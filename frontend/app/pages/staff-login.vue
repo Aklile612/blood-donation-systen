@@ -89,6 +89,7 @@
             :disabled="loading"
             class="w-full h-12 bg-primary text-white rounded-lg font-bold text-base hover:bg-primary/90 transition-all shadow-lg shadow-primary/25 active:scale-[0.98] disabled:opacity-50"
           >
+            <span v-if="loading" class="inline-block w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin mr-2"></span>
             {{ loading ? 'Signing in...' : 'Secure Login' }}
           </button>
         </form>
