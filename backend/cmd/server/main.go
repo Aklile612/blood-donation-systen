@@ -8,7 +8,7 @@ import (
 	"blood-donation-backend/internal/handlers"
 	"blood-donation-backend/internal/handlers/admin"
 	"blood-donation-backend/internal/handlers/blood_bank_staff"
-	"blood-donation-backend/internal/handlers/doner"
+	"blood-donation-backend/internal/handlers/donor"
 	"fmt"
 	"log"
 	"os"
@@ -56,8 +56,8 @@ func main() {
 	donorGroup := router.Group("/donors")
 	donorGroup.Use(authMiddleware)
 	{
-		donorGroup.GET("/eligibility", doner.GetEligibilityHandler)
-		donorGroup.POST("/book-appointment", doner.BookDonationAppointmentHandler)
+		donorGroup.GET("/eligibility", donor.GetEligibilityHandler)
+		donorGroup.POST("/book-appointment", donor.BookDonationAppointmentHandler)
 	}
 
 	staffGroup := router.Group("/staff")

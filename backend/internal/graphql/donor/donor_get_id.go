@@ -1,4 +1,4 @@
-package doner
+package donor
 
 import (
 	"blood-donation-backend/internal/graphql"

@@ -2,7 +2,7 @@ package cron
 
 import (
 	"blood-donation-backend/internal/graphql"
-	"blood-donation-backend/internal/graphql/doner"
+	"blood-donation-backend/internal/graphql/donor"
 	"blood-donation-backend/internal/handlers"
 	"blood-donation-backend/internal/services"
 	"log"
@@ -19,7 +19,7 @@ func StartDonorEligibilityCron(){
 	c.AddFunc("0 9 */2 * *",func ()  {
 		log.Println("Running donor elgiblity cron...")
 
-		donors,err:= doner.GetAllDonerUserIDs()
+		donors,err:= donor.GetAllDonerUserIDs()
 		if err != nil{
 			log.Println("error fetching donors:",err)
 			return
@@ -35,7 +35,7 @@ func StartDonorEligibilityCron(){
 				continue
 			}
 
-			isEligible,message := services.AdminCheckEligiblity(donorData.ID)
+			isEligible,message := services.AdminCheckEligibility(donorData.ID)
 
 			if isEligible{
 				emailBody:= `

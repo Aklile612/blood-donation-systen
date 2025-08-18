@@ -1,7 +1,7 @@
-package doner
+package donor
 
 import (
-	"blood-donation-backend/internal/graphql/doner"
+	"blood-donation-backend/internal/graphql/donor"
 	"blood-donation-backend/internal/services"
 	// "fmt"
 	"net/http"

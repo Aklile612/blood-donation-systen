@@ -1,10 +1,10 @@
 package services
 
-import "blood-donation-backend/internal/graphql/doner"
+import "blood-donation-backend/internal/graphql/donor"
 
-func CheckEligiblity(donerID, token string) (bool, string) {
+func CheckEligibility(donorID, token string) (bool, string) {
 
-	lastDonationDate, err := doner.GetLastDonationDate(donerID,token)
+	lastDonationDate, err := donor.GetLastDonationDate(donorID,token)
 
 	if err != nil{
 		return false,`Error fetching last donation date `
@@ -14,8 +14,8 @@ func CheckEligiblity(donerID, token string) (bool, string) {
 	return isEligible,message
 }
 
-func AdminCheckEligiblity(donerID string) (bool, string) {
-    lastDonationDate, err := doner.AdminGetLastDonationDate(donerID)
+func AdminCheckEligibility(donorID string) (bool, string) {
+    lastDonationDate, err := donor.AdminGetLastDonationDate(donorID)
 
     if err != nil {
         return false, `Error fetching last donation date`

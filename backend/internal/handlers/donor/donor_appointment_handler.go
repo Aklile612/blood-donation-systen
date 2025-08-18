@@ -1,7 +1,7 @@
-package doner
+package donor
 
 import (
-	"blood-donation-backend/internal/graphql/doner"
+	"blood-donation-backend/internal/graphql/donor"
 	"blood-donation-backend/internal/services"
 	"net/http"
 	"strings"
@@ -35,17 +35,17 @@ func BookDonationAppointmentHandler(c *gin.Context){
 		return
 	}
 	token := tokenParts[1]
-	isEligible,message:= services.CheckEligiblity(UserId,token)
+	isEligible,message:= services.CheckEligibility(UserId,token)
 	if !isEligible{
 		c.JSON(http.StatusForbidden,gin.H{"error":message})
 		return
 	}
-	donorID, err := doner.GetDonorIDByUserID(UserId, token)
+	donorID, err := donor.GetDonorIDByUserID(UserId, token)
 	if err != nil {
 		c.JSON(http.StatusBadRequest, gin.H{"error": "donor profile not found"})
 		return
 	}
-	appointmentID,err:= doner.BookDonationAppointment(donorID,req.BloodBankID,req.AppointmentDate,token)
+	appointmentID,err:= donor.BookDonationAppointment(donorID,req.BloodBankID,req.AppointmentDate,token)
 
 	if err!= nil{
 		c.JSON(http.StatusInternalServerError,gin.H{"error":"error booking appointment","details":err.Error()})
@@ -53,7 +53,7 @@ func BookDonationAppointmentHandler(c *gin.Context){
 	}
 
 	c.JSON(http.StatusOK,gin.H{
-		"message":"succefully added the appointment",
+		"message":"successfully added the appointment",
 		"appointment_id":appointmentID,
 	})
 }
