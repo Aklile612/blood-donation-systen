@@ -33,12 +33,13 @@
               <div class="col-span-full">
                 <label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-2">Full Name</label>
                 <input
-                v-model="form.full_name"
+                  v-model="form.full_name"
                 type="text"
                 autocomplete="name"
                 required
                 placeholder="John Doe"
-                  class="w-full h-12 px-4 rounded-lg border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-slate-100 focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all"
+                aria-label="Full name"
+                class="w-full h-12 px-4 rounded-lg border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-slate-100 focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all"
                 />
               </div>
 

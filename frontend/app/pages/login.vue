@@ -33,6 +33,7 @@
                 autocomplete="email"
                 required
                 placeholder="name@example.com"
+                aria-label="Email address"
                 class="w-full h-12 px-4 rounded-lg border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-slate-100 focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all"
               />
             </div>
@@ -46,6 +47,7 @@
                   autocomplete="current-password"
                   required
                   placeholder="Enter your password"
+                  aria-label="Password"
                   class="w-full h-12 pl-4 pr-12 rounded-lg border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-slate-100 focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all"
                 />
                 <button
