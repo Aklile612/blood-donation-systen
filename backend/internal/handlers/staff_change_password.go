@@ -29,13 +29,13 @@ func StaffChangePasswordHandler(c *gin.Context){
 
 	hashedPassword,err:= auth.HashPassword(req.NewPassword)
 	if err!= nil{
-		c.JSON(http.StatusInternalServerError,gin.H{"error":"error hashing passoword"})
+		c.JSON(http.StatusInternalServerError,gin.H{"error":"error hashing password"})
 		return
 	}
 
 	err = graphql.UpdatePassword(userID,hashedPassword)
 	if err!= nil{
-		c.JSON(http.StatusInternalServerError,gin.H{"error":"error updating passowrd","detail":err})
+		c.JSON(http.StatusInternalServerError,gin.H{"error":"error updating password","detail":err})
 		return
 	}
 	c.JSON(http.StatusOK, gin.H{
