@@ -37,7 +37,7 @@ func GenerateJWT(UserID,role,workplaceID,email,fullName string) (string,error){
 		},
 	}
 
-	if role == "staff" && workplaceID == ""{
+	if role == "staff" && workplaceID != ""{
 		claims.HasuraClaims["x-hasura-workplace-id"]= workplaceID
 
 	}
