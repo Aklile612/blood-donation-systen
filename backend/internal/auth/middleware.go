@@ -12,13 +12,7 @@ import (
 
 
 
-type CustomClaims struct{
 
-	UserID   string    `json:"x-hasura-user-id"`
-	Role     string    `json:"x-hasura-role"`
-	WorkplaceID  string  `json:"x-hasura-workplace-id,omitempty"`
-	jwt.RegisteredClaims
-}
 
 func JWTMiddleware()gin.HandlerFunc{
 	return func(c *gin.Context){
@@ -43,5 +37,22 @@ func JWTMiddleware()gin.HandlerFunc{
 		token, err := jwt.ParseWithClaims(tokenStr, claims, func(token *jwt.Token) (interface{}, error) {
 			return config.LoadJWTSecret(), nil
 		})
+
+		if err != nil || !token.Valid {
+			c.JSON(http.StatusUnauthorized, gin.H{"error": "invalid token"})
+			c.Abort()
+			return
+		}
+		userID := claims.HasuraClaims["x-hasura-user-id"].(string)
+		role := claims.HasuraClaims["x-hasura-default-role"].(string)
+		workplaceID, _ := claims.HasuraClaims["x-hasura-workplace-id"].(string)
+		// Set claims in context for downstream handlers
+		c.Set("userID", userID)
+		c.Set("role", role)
+		c.Set("workplaceID",workplaceID)
+		c.Set("email", claims.Email)
+		c.Set("fullName", claims.Fullname)
+
+		c.Next()
 	}
 }
