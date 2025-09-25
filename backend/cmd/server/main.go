@@ -1,1 +1,40 @@
 package main
+
+import (
+	"blood-donation-backend/internal/config"
+	"blood-donation-backend/internal/graphql"
+	"blood-donation-backend/internal/handlers"
+	"fmt"
+	"log"
+	"os"
+
+	"github.com/gin-gonic/gin"
+)
+
+func main() {
+	config.LoadEnv()
+	config.LoadEnv()
+	fmt.Println("END_POINT from os.Getenv:", os.Getenv("END_POINT"))
+	endpoint := string(config.LoadHasuraUrl())
+	fmt.Println("Loaded END_POINT from config.ENDPoint():", endpoint)
+
+	if endpoint == "" {
+		log.Fatal("❌ END_POINT is empty. Please check your .env and config.")
+	}
+
+	graphql.InitClient(endpoint)
+	if graphql.Client == nil {
+		log.Fatal("❌ GraphQL client is still nil after InitClient")
+	} else {
+		fmt.Println("✅ GraphQL client initialized correctly")
+	}
+	router := gin.Default()
+
+	router.POST("/register",handlers.RegisterDonerHandler)
+
+	err := router.Run(":8080")
+
+	if err != nil { 
+		log.Fatal("Failed to run the server", err)
+	}
+}
