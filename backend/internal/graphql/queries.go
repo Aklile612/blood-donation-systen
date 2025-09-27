@@ -1,1 +1,75 @@
 package graphql
+
+import (
+	"blood-donation-backend/internal/config"
+	"blood-donation-backend/internal/models"
+	"context"
+
+	hasura "github.com/machinebox/graphql"
+)
+
+func GetUserByEmail(email string) (models.User,error){
+	var adminSecret= config.LoadADMINSecret()
+
+	req:= hasura.NewRequest(`
+		query($email:String!){
+			users(where:{email:{_eq: $email}}) {
+				id
+				full_name
+				email
+				password_hash
+				role
+			}
+		}
+	`)
+	req.Var("email",email)
+	req.Header.Set("x-hasura-admin-secret", string(adminSecret))
+	var resp struct{
+		Users []models.User 	`json:"users"` 
+	}
+
+	err:=Client.Run(context.Background(),req,&resp)
+	if err!=nil{
+		return models.User{},nil
+	}
+	if len(resp.Users) == 0 {
+        return models.User{}, nil // return empty user if not found
+    }
+	return resp.Users[0],nil
+}
+
+
+func GetDonerByID(userID  string)(models.Donor,error){
+	var adminSecret=config.LoadADMINSecret()
+
+	req:= hasura.NewRequest(`
+		query($id: uuid!) {
+			donors(where: {user_id: {_eq: $id}}) {
+				id
+				user_id
+				fayda_id
+				blood_type
+				date_of_birth
+				address
+				last_donation_date
+			}
+		}
+	`)
+	req.Var("id",userID)
+	req.Header.Set("x-hasura-admin-secret", string(adminSecret))
+
+	var resp struct{
+		Doners  []models.Donor  `json:"donors"`
+	}
+
+	err:= Client.Run(context.Background(),req,&resp)
+
+	if err!= nil{
+		return models.Donor{},err
+	}
+	if len(resp.Doners) == 0 {
+        return models.Donor{}, nil // return empty donor if not found
+    }
+
+	return resp.Doners[0],nil
+}
