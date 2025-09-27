@@ -31,7 +31,7 @@ func main() {
 	router := gin.Default()
 
 	router.POST("/register",handlers.RegisterDonerHandler)
-
+	router.POST("/login",handlers.LoginDonerHandler)
 	err := router.Run(":8080")
 
 	if err != nil { 
