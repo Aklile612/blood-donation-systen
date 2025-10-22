@@ -29,9 +29,11 @@ func main() {
 		fmt.Println("✅ GraphQL client initialized correctly")
 	}
 	router := gin.Default()
+	router.POST("/webhooks/send-staff-email", handlers.SendStaffEmailHandler)
 
 	router.POST("/register",handlers.RegisterDonerHandler)
 	router.POST("/login",handlers.LoginDonerHandler)
+	router.POST("/register-staff", handlers.RegisterStaffHandler)
 	err := router.Run(":8080")
 
 	if err != nil { 
