@@ -35,3 +35,8 @@ func LoadHasuraUrl() []byte{
 	LoadEnv()
 	return []byte(os.Getenv("HASURA_URL"))
 }
+
+func LoadSTMPPassword() []byte{
+	LoadEnv()
+	return []byte(os.Getenv("stmp_password"))
+}
