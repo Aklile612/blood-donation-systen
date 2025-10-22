@@ -23,4 +23,5 @@ type User struct {
 	Role         string    `json:"role"`                   // user_role_enum
 	IsApproved   bool      `json:"is_approved"`            // true for auto-approved donors
 	CreatedAt    time.Time `json:"created_at"`             // timestamp
+	FirstLogin  bool      `json:"first_login"`
 }
