@@ -38,6 +38,40 @@ func GetUserByEmail(email string) (models.User,error){
 	return resp.Users[0],nil
 }
 
+func GetUserByID(ID string) (models.User, error) {
+	var adminSecret = config.LoadADMINSecret()
+
+	req := hasura.NewRequest(`
+		query($ID: String!) {
+			users(where: {id: {_eq: $ID}}) {
+				id
+				full_name
+				email
+				password_hash
+				role
+			}
+		}
+	`)
+
+	req.Var("ID", ID)
+	req.Header.Set("x-hasura-admin-secret", string(adminSecret))
+
+	var resp struct {
+		Users []models.User `json:"users"`
+	}
+
+	err := Client.Run(context.Background(), req, &resp)
+	if err != nil {
+		return models.User{}, err
+	}
+
+	if len(resp.Users) == 0 {
+		return models.User{}, nil // return empty user if not found
+	}
+
+	return resp.Users[0], nil
+}
+
 
 func GetDonerByID(userID  string)(models.Donor,error){
 	var adminSecret=config.LoadADMINSecret()
