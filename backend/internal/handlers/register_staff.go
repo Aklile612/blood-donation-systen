@@ -14,6 +14,7 @@ func RegisterStaffHandler(c *gin.Context) {
 		FullName string `json:"full_name" binding:"required"`
 		Email    string `json:"email" binding:"required"`
 		Role     string `json:"role" binding:"required"` // hospital_staff / blood_bank_staff
+		WorkplaceID string `json:"workplace_id" binding:"required"`
 	}
 
 	if err := c.ShouldBindBodyWithJSON(&req); err != nil {
@@ -39,7 +40,7 @@ func RegisterStaffHandler(c *gin.Context) {
 		staffRole = "blood_bank"
 	}
 	log.Println("🧠 Mapped staffRole:", staffRole)
-	err = graphql.InsertStaff(user.ID, staffRole)
+	err = graphql.InsertStaff(user.ID, staffRole,req.WorkplaceID)
 	if err != nil {
 		c.JSON(http.StatusInternalServerError, gin.H{"error": "Error inserting staff"})
 		return
