@@ -34,7 +34,6 @@ func RegisterStaffHandler(c *gin.Context) {
 		return
 	}
 
-	// ✅ Use req.Role instead of user.Role
 	staffRole := "hospital"
 	if req.Role == "blood_bank_staff" {
 		staffRole = "blood_bank"
