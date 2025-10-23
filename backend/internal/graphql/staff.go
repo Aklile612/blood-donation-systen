@@ -55,13 +55,14 @@ func InsertStaffUser(fullName, email, hashedPassword, role string) (User, error)
 }
 
 // Insert into staff table (triggers Hasura event for email)
-func InsertStaff(userID, staffRole string) error {
+func InsertStaff(userID, staffRole,WorkplaceID string) error {
 	var adminSecret= config.LoadADMINSecret()
 	req := graphql.NewRequest(`
-	mutation($user_id: uuid!, $staff_role: staff_role_enum!) {
+	mutation($user_id: uuid!, $staff_role: staff_role_enum!,$workplaceID:uuid!) {
 		insert_staff_one(object: {
 			user_id: $user_id,
 			staff_role: $staff_role
+			workplace_id: $workplaceID
 		}) {
 			id
 		}
@@ -69,6 +70,7 @@ func InsertStaff(userID, staffRole string) error {
 
 	req.Var("user_id", userID)
 	req.Var("staff_role", staffRole)
+	req.Var("workplaceID", WorkplaceID)
 	req.Header.Set("x-hasura-admin-secret", string(adminSecret))
 	var resp interface{}
 	if err := Client.Run(context.Background(), req, &resp); err != nil {
