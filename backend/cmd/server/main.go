@@ -34,6 +34,7 @@ func main() {
 	router.POST("/register",handlers.RegisterDonerHandler)
 	router.POST("/login",handlers.LoginDonerHandler)
 	router.POST("/register-staff", handlers.RegisterStaffHandler)
+	router.POST("/hospitals/register", handlers.RegisterHospitalHandler)
 	err := router.Run(":8080")
 
 	if err != nil { 
