@@ -13,13 +13,13 @@ func InsertHospital(userID, name, address, contactInfo string) (models.Hospital,
 	var resp struct{
 		InsertHospital struct{
 			ID		string		`json:"id"`
-		}`json:"insert_hospital_one"`
+		}`json:"insert_hospitals_one"`
 	}
 
 	req:= hasura.NewRequest(`
 		mutation($userID: uuid!,$name: String!,$address:String!,$contactInfo:String){
 			insert_hospitals_one(object: {
-				user_id: $userId,
+				user_id: $userID,
 				name:$name,
 				address:$address,
 				contact_info:$contactInfo
@@ -33,7 +33,7 @@ func InsertHospital(userID, name, address, contactInfo string) (models.Hospital,
 	req.Var("name",name)
 	req.Var("address",address)
 	if contactInfo == ""{
-		req.Var("conatctInfo",nil)
+		req.Var("contactInfo",nil)
 	}else{
 		req.Var("contactInfo",contactInfo)
 	}
