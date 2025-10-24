@@ -1,6 +1,11 @@
 package handlers
 
-import "github.com/gin-gonic/gin"
+import (
+	"blood-donation-backend/internal/graphql"
+	"net/http"
+
+	"github.com/gin-gonic/gin"
+)
 
 func RegisterBloodBankHandler(c *gin.Context){
 	var req struct{
@@ -12,7 +17,25 @@ func RegisterBloodBankHandler(c *gin.Context){
 
 	err:= c.ShouldBindBodyWithJSON(&req)
 	if err != nil{
-		
+		c.JSON(http.StatusInternalServerError,gin.H{"error":"invalid payload"})
+		return
 	}
+	user,err:= graphql.GetUserByID(req.UserID)
+	if err != nil{
+		c.JSON(http.StatusInternalServerError,gin.H{"error":"invalid request"})
+		return
+	}
+	if user.ID == "" {
+		c.JSON(http.StatusBadRequest,gin.H{"error":"cannot find user"})
+		return
+	}
+	bloodBank,err:= graphql.InsertBloodBank(user.ID,req.Name,req.Location,req.ContactInfo)
+
+	if err != nil{
+		c.JSON(http.StatusInternalServerError,gin.H{"error":"error creating blood back","details":err})
+		return
+	}
+
+	c.JSON(http.StatusOK,gin.H{"message":"successfully created blood bank","blood bank":bloodBank})
 
 }
