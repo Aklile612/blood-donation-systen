@@ -36,7 +36,7 @@ func InsertBloodBank(userID, name, location, contactInfo string) (models.BloodBa
 	}else{
 		req.Var("contactInfo",contactInfo)
 	}
-	req.Header.Set("x-header-admin-secret",string(adminSecret))
+	req.Header.Set("x-hasura-admin-secret",string(adminSecret))
 	err:= Client.Run(context.Background(),req,&resp)
 	if err!= nil{
 		return models.BloodBanks{},err
