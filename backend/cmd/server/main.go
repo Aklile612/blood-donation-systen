@@ -1,8 +1,10 @@
 package main
 
 import (
+	"blood-donation-backend/internal/auth"
 	"blood-donation-backend/internal/config"
 	"blood-donation-backend/internal/graphql"
+	"blood-donation-backend/internal/handlers/doner"
 	"blood-donation-backend/internal/handlers"
 	"fmt"
 	"log"
@@ -35,7 +37,18 @@ func main() {
 	router.POST("/login",handlers.LoginDonerHandler)
 	router.POST("/register-staff", handlers.RegisterStaffHandler)
 	router.POST("/hospitals/register", handlers.RegisterHospitalHandler)
-	router.POST("/blood_bank/register",handlers.RegisterBloodBankHandler)		
+	router.POST("/blood_bank/register",handlers.RegisterBloodBankHandler)	
+	
+	
+
+
+	authMiddleware := auth.JWTMiddleware()
+
+	donorGroup := router.Group("/donors")
+	donorGroup.Use(authMiddleware) 
+	{
+		donorGroup.GET("/eligibility", doner.GetEligibilityHandler)
+	}
 	err := router.Run(":8080")
 
 	if err != nil { 
