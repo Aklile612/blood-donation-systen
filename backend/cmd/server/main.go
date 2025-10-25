@@ -35,6 +35,7 @@ func main() {
 
 	router.POST("/register",handlers.RegisterDonerHandler)
 	router.POST("/login",handlers.LoginDonerHandler)
+	router.POST("/login/staff",handlers.StaffLoginHandler)
 	router.POST("/register-staff", handlers.RegisterStaffHandler)
 	router.POST("/hospitals/register", handlers.RegisterHospitalHandler)
 	router.POST("/blood_bank/register",handlers.RegisterBloodBankHandler)	
@@ -48,6 +49,12 @@ func main() {
 	donorGroup.Use(authMiddleware) 
 	{
 		donorGroup.GET("/eligibility", doner.GetEligibilityHandler)
+	}
+
+	staffGroup := router.Group("/staff")
+	staffGroup.Use(authMiddleware)
+	{
+		staffGroup.POST("/change-password", handlers.StaffChangePasswordHandler)
 	}
 	err := router.Run(":8080")
 
