@@ -22,7 +22,9 @@ func GetLastDonationDate(donerID,token string) (string, error) {
 	`)
 
 	req.Var("donerID",donerID)
-	req.Header.Set("Authorization",token)
+	req.Header.Set("Authorization", "Bearer "+token)
+	req.Header.Set("x-hasura-role", "donor")
+	req.Header.Set("x-hasura-user-id", donerID)
 
 	err:= graphql.Client.Run(context.Background(),req,&resp)
 	if err != nil {
