@@ -56,7 +56,7 @@ func SendStaffEmailHandler(c *gin.Context) {
 		<p><a href="https://blood-donation-system.com/login" style="display:inline-block;padding:10px 20px;background-color:#4CAF50;color:white;text-decoration:none;border-radius:5px;">Click here to log in</a></p>
 	</body>
 	</html>
-	`, user.FullName, staffRole, user.Email, "temporary123")
+	`, user.FullName, staffRole, user.Email, "Temp1234!")
 
 	// Send email
 	err = SendEmail(user.Email, subject, body)
