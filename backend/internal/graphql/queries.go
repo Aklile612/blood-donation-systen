@@ -19,6 +19,7 @@ func GetUserByEmail(email string) (models.User,error){
 				email
 				password_hash
 				role
+				first_login
 			}
 		}
 	`)
@@ -107,4 +108,34 @@ func GetDonerByID(userID  string)(models.Donor,error){
     }
 
 	return resp.Doners[0],nil
+}
+
+func GetStaffWorkplace(userID string) (string, error) {
+	var adminSecret= config.LoadADMINSecret()
+	var resp struct {
+		Staff []struct {
+			WorkplaceID string `json:"workplace_id"`
+		} `json:"staff"`
+	}
+
+	req := hasura.NewRequest(`
+		query($userID: uuid!) {
+			staff(where: {user_id: {_eq: $userID}}) {
+				workplace_id
+			}
+		}
+	`)
+	req.Var("userID", userID)
+	req.Header.Set("x-hasura-admin-secret", string(adminSecret))
+
+	err := Client.Run(context.Background(), req, &resp)
+	if err != nil {
+		return "", err
+	}
+
+	if len(resp.Staff) == 0 {
+		return "", nil
+	}
+
+	return resp.Staff[0].WorkplaceID, nil
 }
