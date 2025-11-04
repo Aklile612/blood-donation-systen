@@ -49,6 +49,7 @@ func main() {
 	donorGroup.Use(authMiddleware) 
 	{
 		donorGroup.GET("/eligibility", doner.GetEligibilityHandler)
+		donorGroup.POST("/book-appointment",doner.BookDonationAppointmentHandler)
 	}
 
 	staffGroup := router.Group("/staff")
