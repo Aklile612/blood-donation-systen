@@ -3,7 +3,7 @@ package doner
 import (
 	"blood-donation-backend/internal/graphql/doner"
 	"blood-donation-backend/internal/services"
-	"fmt"
+	// "fmt"
 	"net/http"
 	"strings"
 
@@ -25,8 +25,8 @@ func GetEligibilityHandler(c *gin.Context){
 		return
 	}
 	token := tokenParts[1]
-	fmt.Println("Token:", token)
-	fmt.Println("DonorID:", donerID)
+	// fmt.Println("Token:", token)
+	// fmt.Println("DonorID:", donerID)
 
 	lastDonationDate,err:= doner.GetLastDonationDate(donerID,token)
 	if err != nil{
