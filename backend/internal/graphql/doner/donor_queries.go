@@ -3,6 +3,7 @@ package doner
 import (
 	"blood-donation-backend/internal/graphql"
 	"context"
+	"fmt"
 
 	hasura "github.com/machinebox/graphql"
 )
@@ -28,6 +29,7 @@ func GetLastDonationDate(donerID,token string) (string, error) {
 
 	err:= graphql.Client.Run(context.Background(),req,&resp)
 	if err != nil {
+		fmt.Println("❌ Hasura error:", err)
 		return "", err
 	}
 
