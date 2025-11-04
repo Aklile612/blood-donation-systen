@@ -16,9 +16,9 @@ func BookDonationAppointment(donerID, bloodBankID string, appointmentDate time.T
 	}
 
 	req:=hasura.NewRequest(`
-		mutation($donor_id:uuid!,$blood_bank_id:uuid!,appointment_date:timestamptz!){
+		mutation($donor_id:uuid!,$blood_bank_id:uuid!,$appointment_date:timestamp!){
 			insert_donations_one(object:{
-				doner_id:$doner_id,
+				donor_id:$donor_id,
 				appointment_date:$appointment_date,
 				blood_bank_id:$blood_bank_id,
 				status:"booked"
@@ -27,10 +27,15 @@ func BookDonationAppointment(donerID, bloodBankID string, appointmentDate time.T
 			}
 		}
 	`)
+	
+	req.Var("donor_id", donerID)
+	req.Var("blood_bank_id", bloodBankID)
+	req.Var("appointment_date", appointmentDate)
+	
 	req.Header.Set("Authorization", "Bearer "+token)
 	req.Header.Set("x-hasura-role", "donor")
 	req.Header.Set("x-hasura-user-id", donerID)
-
+	
 
 	err:= graphql.Client.Run(context.Background(),req,&resp)
 	if err!= nil{
