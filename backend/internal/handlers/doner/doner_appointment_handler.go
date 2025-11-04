@@ -1,8 +1,10 @@
 package doner
 
 import (
+	"blood-donation-backend/internal/graphql/doner"
 	"blood-donation-backend/internal/services"
 	"net/http"
+	"strings"
 	"time"
 
 	"github.com/gin-gonic/gin"
@@ -11,7 +13,7 @@ import (
 func BookDonationAppointmentHandler(c *gin.Context){
 	UserId:= c.GetString("userID")
 	role:= c.GetString("role")
-	token:=c.GetHeader("Authorization")
+	authHeader:= c.GetHeader("Authorization")
 
 	if role!= "donor"{
 		c.JSON(http.StatusUnauthorized,gin.H{"error":"only donors can access this data"})
@@ -23,11 +25,35 @@ func BookDonationAppointmentHandler(c *gin.Context){
 	}
 
 	err:= c.ShouldBindBodyWithJSON(&req)
-	if err!= "nil"{
+	if err!= nil{
 		c.JSON(http.StatusInternalServerError,gin.H{"error":"invalid payload"})
 		return
 	}
+	tokenParts := strings.Split(authHeader, " ")
+	if len(tokenParts) != 2 || strings.ToLower(tokenParts[0]) != "bearer" {
+		c.JSON(http.StatusUnauthorized, gin.H{"error": "invalid authorization header"})
+		return
+	}
+	token := tokenParts[1]
+	isEligible,message:= services.CheckEligiblity(UserId,token)
+	if !isEligible{
+		c.JSON(http.StatusForbidden,gin.H{"error":message})
+		return
+	}
+	donorID, err := doner.GetDonorIDByUserID(UserId, token)
+	if err != nil {
+		c.JSON(http.StatusBadRequest, gin.H{"error": "donor profile not found"})
+		return
+	}
+	appointmentID,err:= doner.BookDonationAppointment(donorID,req.BloodBankID,req.AppointmentDate,token)
 
-	isEligible,message:= services.CalculateEligibility()
+	if err!= nil{
+		c.JSON(http.StatusInternalServerError,gin.H{"error":"error booking appointment","details":err.Error()})
+		return
+	}
 
+	c.JSON(http.StatusOK,gin.H{
+		"message":"succefully added the appointment",
+		"appointment_id":appointmentID,
+	})
 }
