@@ -21,3 +21,4 @@ func CalculateEligibility(lastDonation string) (string, int) {
 	return fmt.Sprintf("You can Donate again in %d days.",daysLeft),daysLeft
 
 }
+
