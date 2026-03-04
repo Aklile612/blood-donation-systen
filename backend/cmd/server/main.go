@@ -34,23 +34,20 @@ func main() {
 	router := gin.Default()
 	router.POST("/webhooks/send-staff-email", handlers.SendStaffEmailHandler)
 
-	router.POST("/register",handlers.RegisterDonerHandler)
-	router.POST("/login",handlers.LoginDonerHandler)
-	router.POST("/login/staff",handlers.StaffLoginHandler)
+	router.POST("/register", handlers.RegisterDonerHandler)
+	router.POST("/login", handlers.LoginDonerHandler)
+	router.POST("/login/staff", handlers.StaffLoginHandler)
 	router.POST("/register-staff", handlers.RegisterStaffHandler)
 	router.POST("/hospitals/register", handlers.RegisterHospitalHandler)
-	router.POST("/blood_bank/register",handlers.RegisterBloodBankHandler)	
-	
-	
-
+	router.POST("/blood_bank/register", handlers.RegisterBloodBankHandler)
 
 	authMiddleware := auth.JWTMiddleware()
 
 	donorGroup := router.Group("/donors")
-	donorGroup.Use(authMiddleware) 
+	donorGroup.Use(authMiddleware)
 	{
 		donorGroup.GET("/eligibility", doner.GetEligibilityHandler)
-		donorGroup.POST("/book-appointment",doner.BookDonationAppointmentHandler)
+		donorGroup.POST("/book-appointment", doner.BookDonationAppointmentHandler)
 	}
 
 	staffGroup := router.Group("/staff")
@@ -61,7 +58,7 @@ func main() {
 	}
 	err := router.Run(":8080")
 
-	if err != nil { 
+	if err != nil {
 		log.Fatal("Failed to run the server", err)
 	}
 }
