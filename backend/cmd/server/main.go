@@ -4,8 +4,9 @@ import (
 	"blood-donation-backend/internal/auth"
 	"blood-donation-backend/internal/config"
 	"blood-donation-backend/internal/graphql"
-	"blood-donation-backend/internal/handlers/doner"
 	"blood-donation-backend/internal/handlers"
+	bloodbankstaff "blood-donation-backend/internal/handlers/blood_bank_staff"
+	"blood-donation-backend/internal/handlers/doner"
 	"fmt"
 	"log"
 	"os"
@@ -56,6 +57,7 @@ func main() {
 	staffGroup.Use(authMiddleware)
 	{
 		staffGroup.POST("/change-password", handlers.StaffChangePasswordHandler)
+		staffGroup.POST("/record-donation", bloodbankstaff.RecordDonationHandler)
 	}
 	err := router.Run(":8080")
 
