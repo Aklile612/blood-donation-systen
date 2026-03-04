@@ -1,8 +1,12 @@
 package services
 
 import (
+	"blood-donation-backend/internal/graphql"
 	"blood-donation-backend/internal/graphql/hospitals"
+	"context"
 	"errors"
+
+	hasura "github.com/machinebox/graphql"
 )
 
 
@@ -64,4 +68,29 @@ func ProcessBloodRequest(hospitalID,bloodType string,quantity int,token string)(
 		Status: "fullfilled",
 		Message: "Blood request fullfilled successfully",
 	},nil
+}
+
+func NotifyDonorBloodUsed(donorUserID, token string) error {
+	
+	req := hasura.NewRequest(`
+		mutation($userId: uuid!, $msg: String!, $type: String!) {
+			insert_notifications_one(object: {
+				user_id: $userId,
+				content: $msg,
+				type: $type
+			}) {
+				id
+			}
+		}
+	`)
+	
+	req.Var("userId", donorUserID)
+	req.Var("msg", "Your donated blood has helped save a life ❤️")
+	req.Var("type", "TRANSFUSION_UPDATE")
+	
+	
+	req.Header.Set("Authorization", token)
+	req.Header.Set("x-hasura-admin-secret", token)
+
+	return graphql.Client.Run(context.Background(), req, nil)
 }
