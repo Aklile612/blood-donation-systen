@@ -44,3 +44,81 @@ func FetchAvailableUnits(bloodType,token string)([]models.InventoryUnit,error){
 	return resp.Units,nil
 
 }
+
+func GetGroupedInventory(bloodTypeFilter, token string) (map[string]int, error) {
+	req := hasura.NewRequest(`
+		query {
+			blood_inventory(where: {
+				is_safe: {_eq: true},
+				expiry_date: {_gt: "now()"},
+				quantity: {_gt: 0}
+			}) {
+				blood_type
+				quantity
+			}
+		}
+	`)
+
+	req.Header.Set("Authorization", token)
+
+	var resp struct {
+		Inventory []struct {
+			BloodType string `json:"blood_type"`
+			Quantity  int    `json:"quantity"`
+		} `json:"blood_inventory"`
+	}
+
+	err := graphql.Client.Run(context.Background(), req, &resp)
+	if err != nil {
+		return nil, err
+	}
+
+	grouped := make(map[string]int)
+	for _, item := range resp.Inventory {
+		if bloodTypeFilter != "" && item.BloodType != bloodTypeFilter {
+			continue
+		}
+		grouped[item.BloodType] += item.Quantity
+	}
+
+	return grouped, nil
+}
+
+func GetDonorIDFromInventory(inventoryID, token string) (string, error) {
+	req := hasura.NewRequest(`
+		query($id: uuid!) {
+			blood_inventory_by_pk(id: $id) {
+				donation {
+					donor {
+						user_id
+					}
+				}
+			}
+		}
+	`)
+	
+	req.Var("id", inventoryID)
+	req.Header.Set("Authorization", token)
+	req.Header.Set("x-hasura-admin-secret", token)
+	
+	var resp struct {
+		BloodInventory *struct {
+			Donation struct {
+				Donor struct {
+					UserID string `json:"user_id"`
+				} `json:"donor"`
+			} `json:"donation"`
+		} `json:"blood_inventory_by_pk"`
+	}
+	
+	err := graphql.Client.Run(context.Background(), req, &resp)
+	if err != nil {
+		return "", err
+	}
+	
+	if resp.BloodInventory == nil || resp.BloodInventory.Donation.Donor.UserID == "" {
+		return "", nil // Not found
+	}
+	
+	return resp.BloodInventory.Donation.Donor.UserID, nil
+}
