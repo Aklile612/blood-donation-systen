@@ -8,13 +8,13 @@ import (
 	hasura "github.com/machinebox/graphql"
 )
 
-func GetLastDonationDate(donerID,token string) (string, error) {
-	var resp struct{
-		Donations []struct{
-			DonationDate	string		`json:"donation_date"`
-		}`json:"donations"`
+func GetLastDonationDate(donerID, token string) (string, error) {
+	var resp struct {
+		Donations []struct {
+			DonationDate string `json:"donation_date"`
+		} `json:"donations"`
 	}
-	req:= hasura.NewRequest(`
+	req := hasura.NewRequest(`
 		query($userID:uuid!){
 			donations(where:{donor:{user_id:{_eq: $userID}}},order_by:{donation_date:desc},limit:1){
 				donation_date
@@ -22,12 +22,12 @@ func GetLastDonationDate(donerID,token string) (string, error) {
 		}
 	`)
 
-	req.Var("userID",donerID)
+	req.Var("userID", donerID)
 	req.Header.Set("Authorization", "Bearer "+token)
 	req.Header.Set("x-hasura-role", "donor")
 	req.Header.Set("x-hasura-user-id", donerID)
 
-	err:= graphql.Client.Run(context.Background(),req,&resp)
+	err := graphql.Client.Run(context.Background(), req, &resp)
 	if err != nil {
 		fmt.Println("❌ Hasura error:", err)
 		return "", err
@@ -38,6 +38,5 @@ func GetLastDonationDate(donerID,token string) (string, error) {
 	}
 
 	return resp.Donations[0].DonationDate, nil
-
 
 }
