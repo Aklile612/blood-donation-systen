@@ -43,7 +43,7 @@ func InsertBloodRequest(hospitalID,bloodType string,quantity int,token string) (
 
 func UpdateRequestStatus(requestID,status,token string) error{
 	req:= hasura.NewRequest(`
-		mutaion($id: uuid,$status: blood_request_status_enum!){
+		mutation($id: uuid!,$status: blood_request_status_enum!){
 			update_blood_requests_by_pk(
 				pk_columns:{id :$id},
 				_set: {status: $status}
