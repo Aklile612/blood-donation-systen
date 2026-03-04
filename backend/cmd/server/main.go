@@ -5,7 +5,7 @@ import (
 	"blood-donation-backend/internal/config"
 	"blood-donation-backend/internal/graphql"
 	"blood-donation-backend/internal/handlers"
-	bloodbankstaff "blood-donation-backend/internal/handlers/blood_bank_staff"
+	"blood-donation-backend/internal/handlers/blood_bank_staff"
 	"blood-donation-backend/internal/handlers/doner"
 	"fmt"
 	"log"
@@ -33,6 +33,7 @@ func main() {
 	}
 	router := gin.Default()
 	router.POST("/webhooks/send-staff-email", handlers.SendStaffEmailHandler)
+	router.POST("/webhooks/transfusion", handlers.TransfusionWebhookHandler)
 
 	router.POST("/register", handlers.RegisterDonerHandler)
 	router.POST("/login", handlers.LoginDonerHandler)
@@ -56,6 +57,14 @@ func main() {
 		staffGroup.POST("/change-password", handlers.StaffChangePasswordHandler)
 		staffGroup.POST("/record-donation", bloodbankstaff.RecordDonationHandler)
 	}
+
+	hospitalGroup := router.Group("/hospital")
+	hospitalGroup.Use(authMiddleware)
+	{
+		hospitalGroup.GET("/inventory", handlers.GetInventoryHandler)
+		hospitalGroup.POST("/log-transfusion", handlers.LogTransfusionHandler)
+	}
+
 	err := router.Run(":8080")
 
 	if err != nil {
