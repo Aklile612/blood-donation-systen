@@ -15,14 +15,14 @@ func GetLastDonationDate(donerID,token string) (string, error) {
 		}`json:"donations"`
 	}
 	req:= hasura.NewRequest(`
-		query($donorID:uuid!){
-			donations(where:{donor_id:{_eq: $donorID}},order_by:{donation_date:desc},limit:1){
+		query($userID:uuid!){
+			donations(where:{donor:{user_id:{_eq: $userID}}},order_by:{donation_date:desc},limit:1){
 				donation_date
 			}
 		}
 	`)
 
-	req.Var("donorID",donerID)
+	req.Var("userID",donerID)
 	req.Header.Set("Authorization", "Bearer "+token)
 	req.Header.Set("x-hasura-role", "donor")
 	req.Header.Set("x-hasura-user-id", donerID)
