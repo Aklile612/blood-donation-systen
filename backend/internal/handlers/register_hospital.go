@@ -8,11 +8,16 @@ import (
 )
 
 func RegisterHospitalHandler(c *gin.Context){
+	role := c.GetString("role")
+	if role != "admin"{
+		c.JSON(http.StatusForbidden,gin.H{"message":"only admins are allowed"})
+		return
+	}
 	var req struct {
 		UserID      string `json:"user_id" binding:"required"`
 		Name        string `json:"name" binding:"required"`
 		Address     string `json:"address" binding:"required"`
-		ContactInfo string `json:"contact_info"` // optional
+		ContactInfo string `json:"contact_info"` 
 	}
 
 	err:= c.ShouldBindBodyWithJSON(&req)
