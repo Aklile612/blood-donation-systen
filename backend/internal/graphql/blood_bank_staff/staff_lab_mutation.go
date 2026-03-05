@@ -1,37 +1,36 @@
 package bloodbankstaff
 
 import (
-"blood-donation-backend/internal/graphql"
-"context"
+	"blood-donation-backend/internal/graphql"
+	"context"
 
-hasura "github.com/machinebox/graphql"
+	hasura "github.com/machinebox/graphql"
 )
 
 type LabResultInput struct {
-DiseaseScreeningResults string `json:"disease_screening_results"`
-IsSafe                  bool   `json:"is_safe"`
-BloodType               string `json:"blood_type"`
+	DiseaseScreeningResults string `json:"disease_screening_results"`
+	IsSafe                  bool   `json:"is_safe"`
+	BloodType               string `json:"blood_type"`
 }
 
 func UpdateLabResults(donationID string, input LabResultInput, status string, workplaceID string, token string) error {
 	var res struct {
-	UpdateHealthCheck struct {
-		Returning []struct {
-			ID string `json:"id"`
+		UpdateHealthCheck struct {
+			Returning []struct {
+				ID string `json:"id"`
 			} `json:"returning"`
 		} `json:"update_health_checks"`
 
-	UpdateDonation struct {
-		ID     string `json:"id"`
-		Status string `json:"status"`
-	} `json:"update_donations_by_pk"`
+		UpdateDonation struct {
+			ID     string `json:"id"`
+			Status string `json:"status"`
+		} `json:"update_donations_by_pk"`
 
-	InsertInventory struct {
-		ID string `json:"id"`
+		InsertInventory struct {
+			ID string `json:"id"`
 		} `json:"insert_blood_inventory_one"`
 	}
 
-	
 	mutationString := `
 	mutation($donationID: uuid!, $disease_screening_results: String!, $is_safe: Boolean!, $status: donation_status_enum!) {
 	update_health_checks(where: {donation_id: {_eq: $donationID}}, _set: {disease_screening_results: $disease_screening_results, is_safe: $is_safe}) {
@@ -45,9 +44,8 @@ func UpdateLabResults(donationID string, input LabResultInput, status string, wo
 	}
 	`
 
-	
 	if status == "approved" {
-	mutationString += `
+		mutationString += `
 		insert_blood_inventory_one(object: {
 			blood_bank_id: "` + workplaceID + `",
 			blood_group: "` + input.BloodType + `",
@@ -58,7 +56,7 @@ func UpdateLabResults(donationID string, input LabResultInput, status string, wo
 			id
 			}
 		`
-		}
+	}
 
 	mutationString += `}`
 
