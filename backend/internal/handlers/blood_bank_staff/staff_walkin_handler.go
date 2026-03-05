@@ -46,7 +46,7 @@ func RecordWalkinDonationHandler(c *gin.Context) {
 		return
 	}
 	token := tokenParts[1]
-	donationID, err := bloodbankstaff.CreateWalkinDonation(reqBody.DonorID, token)
+	donationID, err := bloodbankstaff.CreateWalkinDonation(reqBody.DonorID, workplaceID, token)
 
 	if err != nil {
 		c.JSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
