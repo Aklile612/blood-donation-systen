@@ -44,3 +44,30 @@ func GetDonerByBloodType(bloodType string)([]string, error){
 
 	return userIDs,nil
 }
+
+func InsertBulkNotification(userIDs []string,message string)error{
+
+	adminSecret:= config.LoadADMINSecret()
+
+	req:= hasura.NewRequest(`
+		mutation($objects: [notifications_insert_input!]!){
+			insert_notifications(objects,$objects){
+				affected_rows
+			}
+		}
+	`)
+
+	var objects  []map[string]interface{}
+
+	for _,id := range userIDs{
+		objects = append(objects, map[string]interface{}{
+			"user_id":id,
+			"content":message,
+		})
+	}
+
+	req.Var("objects",objects)
+	req.Header.Set("x-hasura-admin-secret",string(adminSecret))
+
+	return graphql.Client.Run(context.Background(),req,nil)
+}
