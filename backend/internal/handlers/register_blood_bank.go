@@ -8,6 +8,11 @@ import (
 )
 
 func RegisterBloodBankHandler(c *gin.Context){
+	role := c.GetString("role")
+	if role != "admin"{
+		c.JSON(http.StatusForbidden,gin.H{"message":"only admins are allowed"})
+		return
+	}
 	var req struct{
 		UserID      string `json:"user_id" binding:"required"`
 		Name        string `json:"name" binding:"required"`
