@@ -57,6 +57,8 @@ func main() {
 		staffGroup.POST("/change-password", handlers.StaffChangePasswordHandler)
 		staffGroup.POST("/record-donation", bloodbankstaff.RecordDonationHandler)
 		staffGroup.POST("/record-walkin",bloodbankstaff.RecordWalkinDonationHandler)
+		staffGroup.POST("/pre-screen",bloodbankstaff.RecordPreScreenHandler)
+		staffGroup.POST("/lab-results",bloodbankstaff.RecordLabResultHandler)
 	}
 
 	hospitalGroup := router.Group("/hospital")
