@@ -4,6 +4,7 @@ import (
 	"blood-donation-backend/internal/auth"
 	"blood-donation-backend/internal/config"
 	"blood-donation-backend/internal/graphql"
+	"blood-donation-backend/internal/handlers/admin"
 	"blood-donation-backend/internal/handlers"
 	"blood-donation-backend/internal/handlers/blood_bank_staff"
 	"blood-donation-backend/internal/handlers/doner"
@@ -64,7 +65,11 @@ func main() {
 		hospitalGroup.GET("/inventory", handlers.GetInventoryHandler)
 		hospitalGroup.POST("/log-transfusion", handlers.LogTransfusionHandler)
 	}
-
+	adminGroup := router.Group("/admin")
+	adminGroup.Use(authMiddleware)
+	{
+		adminGroup.POST("/emergency-notification",admin.SendEmergencyNotificationHandler)
+	}
 	err := router.Run(":8080")
 
 	if err != nil {
