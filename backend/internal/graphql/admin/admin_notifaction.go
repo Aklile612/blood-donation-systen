@@ -14,9 +14,9 @@ func GetDonerByBloodType(bloodType string)([]string, error){
 	adminSecret := config.LoadADMINSecret()
 
 	var resp struct{
-		Doners []struct{
+		Donors []struct{
 			UserID string `json:"user_id"`
-		} `json:"doners"`
+		} `json:"donors"`
 	}
 
 	req := hasura.NewRequest(`
@@ -38,7 +38,7 @@ func GetDonerByBloodType(bloodType string)([]string, error){
 	}
 
 	var userIDs []string
-	for _,d := range resp.Doners{
+	for _,d := range resp.Donors{
 		userIDs = append(userIDs, d.UserID)
 	}
 
@@ -51,7 +51,7 @@ func InsertBulkNotification(userIDs []string,message string)error{
 
 	req:= hasura.NewRequest(`
 		mutation($objects: [notifications_insert_input!]!){
-			insert_notifications(objects,$objects){
+			insert_notifications(objects:$objects){
 				affected_rows
 			}
 		}
