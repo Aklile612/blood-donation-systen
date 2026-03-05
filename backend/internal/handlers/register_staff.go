@@ -10,6 +10,11 @@ import (
 )
 
 func RegisterStaffHandler(c *gin.Context) {
+	role := c.GetString("role")
+	if role != "admin"{
+		c.JSON(http.StatusForbidden,gin.H{"message":"only admins are allowed"})
+		return
+	}
 	var req struct {
 		FullName string `json:"full_name" binding:"required"`
 		Email    string `json:"email" binding:"required"`
