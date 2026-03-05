@@ -21,7 +21,7 @@ func GetDonerByBloodType(bloodType string)([]string, error){
 
 	req := hasura.NewRequest(`
 		query($bloodType: String!){
-			doners(where: {blood_type: {_eq: $bloodType}, is_eligible: {_eq: true}}){
+			donors(where: {blood_type: {_eq: $bloodType}, is_eligible: {_eq: true}}){
 				user_id
 			}
 		}
