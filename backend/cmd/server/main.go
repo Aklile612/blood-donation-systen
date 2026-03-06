@@ -3,9 +3,10 @@ package main
 import (
 	"blood-donation-backend/internal/auth"
 	"blood-donation-backend/internal/config"
+	"blood-donation-backend/internal/cron"
 	"blood-donation-backend/internal/graphql"
-	"blood-donation-backend/internal/handlers/admin"
 	"blood-donation-backend/internal/handlers"
+	"blood-donation-backend/internal/handlers/admin"
 	"blood-donation-backend/internal/handlers/blood_bank_staff"
 	"blood-donation-backend/internal/handlers/doner"
 	"fmt"
@@ -18,6 +19,8 @@ import (
 func main() {
 	config.LoadEnv()
 	config.LoadEnv()
+
+	cron.StartDonorElgiblityCron()
 	fmt.Println("END_POINT from os.Getenv:", os.Getenv("END_POINT"))
 	endpoint := string(config.LoadHasuraUrl())
 	fmt.Println("Loaded END_POINT from config.ENDPoint():", endpoint)
