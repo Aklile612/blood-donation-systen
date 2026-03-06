@@ -13,3 +13,16 @@ func CheckEligiblity(donerID, token string) (bool, string) {
 	isEligible := dayLeft <= 0
 	return isEligible,message
 }
+
+func AdminCheckEligiblity(donerID string) (bool, string) {
+    lastDonationDate, err := doner.AdminGetLastDonationDate(donerID)
+
+    if err != nil {
+        return false, `Error fetching last donation date`
+    }
+    
+    message, dayLeft := CalculateEligibility(lastDonationDate)
+    isEligible := dayLeft <= 0
+    
+    return isEligible, message
+}
