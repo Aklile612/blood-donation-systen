@@ -23,14 +23,14 @@ func main() {
 	fmt.Println("Loaded END_POINT from config.ENDPoint():", endpoint)
 
 	if endpoint == "" {
-		log.Fatal("❌ END_POINT is empty. Please check your .env and config.")
+		log.Fatal("END_POINT is empty. Please check your .env and config.")
 	}
 
 	graphql.InitClient(endpoint)
 	if graphql.Client == nil {
-		log.Fatal("❌ GraphQL client is still nil after InitClient")
+		log.Fatal("GraphQL client is still nil after InitClient")
 	} else {
-		fmt.Println("✅ GraphQL client initialized correctly")
+		fmt.Println("GraphQL client initialized correctly")
 	}
 	router := gin.Default()
 	router.POST("/webhooks/send-staff-email", handlers.SendStaffEmailHandler)
