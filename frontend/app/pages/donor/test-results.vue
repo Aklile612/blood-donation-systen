@@ -44,9 +44,9 @@
           <div v-for="(point, idx) in hemoglobinData" :key="idx" class="flex-1 flex flex-col items-center gap-1">
             <span class="text-[10px] font-bold text-slate-500">{{ point.value }}</span>
             <div
-              class="w-full rounded-t-md transition-all"
+              class="w-full rounded-t-md transition-all min-w-[16px]"
               :class="point.value >= 12.5 ? 'bg-green-500' : point.value >= 11 ? 'bg-yellow-500' : 'bg-red-500'"
-              :style="{ height: `${Math.max(8, (point.value / 18) * 100)}%` }"
+              :style="{ height: `${Math.max(12, Math.round((point.value / 18) * 160))}px` }"
             ></div>
             <span class="text-[10px] text-slate-400">{{ point.label }}</span>
           </div>
@@ -63,14 +63,14 @@
         <div class="h-48 flex items-end gap-2">
           <div v-for="(point, idx) in bpData" :key="idx" class="flex-1 flex flex-col items-center gap-1">
             <span class="text-[10px] font-bold text-slate-500">{{ point.systolic }}/{{ point.diastolic }}</span>
-            <div class="w-full flex flex-col gap-0.5">
+            <div class="w-full flex flex-col gap-0.5 min-w-[16px]">
               <div
                 class="w-full rounded-t-md bg-primary/70"
-                :style="{ height: `${Math.max(4, (point.systolic / 180) * 60)}%` }"
+                :style="{ height: `${Math.max(8, Math.round((point.systolic / 180) * 100))}px` }"
               ></div>
               <div
                 class="w-full rounded-b-md bg-primary/30"
-                :style="{ height: `${Math.max(4, (point.diastolic / 120) * 40)}%` }"
+                :style="{ height: `${Math.max(8, Math.round((point.diastolic / 120) * 60))}px` }"
               ></div>
             </div>
             <span class="text-[10px] text-slate-400">{{ point.label }}</span>
