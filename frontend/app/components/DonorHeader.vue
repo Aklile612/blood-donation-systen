@@ -11,8 +11,10 @@
         <span class="material-symbols-outlined">notifications</span>
         <span
           v-if="unreadCount > 0"
-          class="absolute top-2 right-2 size-2 bg-primary rounded-full border-2 border-white dark:border-background-dark"
-        ></span>
+          class="absolute -top-0.5 -right-0.5 min-w-[18px] h-[18px] flex items-center justify-center bg-primary text-white text-[10px] font-bold rounded-full px-1 border-2 border-white dark:border-background-dark"
+        >
+          {{ unreadCount > 99 ? '99+' : unreadCount }}
+        </span>
       </NuxtLink>
       <div class="h-8 w-px bg-slate-200 dark:bg-slate-800"></div>
       <NuxtLink to="/donor/settings" class="flex items-center gap-3 group">
@@ -28,6 +30,7 @@
 <script setup lang="ts">
 const route = useRoute()
 const { user } = useAuth()
+const { query: gqlQuery } = useGraphql()
 
 const unreadCount = useState<number>('unread_notifications', () => 0)
 const mobileOpen = useState<boolean>('sidebar_open', () => false)
@@ -48,4 +51,29 @@ const pageTitles: Record<string, string> = {
 }
 
 const pageTitle = computed(() => pageTitles[route.path] || 'Dashboard')
+
+async function fetchUnreadCount() {
+  if (!user.value?.id) return
+  try {
+    const data = await gqlQuery<any>(`
+      query($userId: uuid!) {
+        notifications_aggregate(where: {user_id: {_eq: $userId}, read_at: {_is_null: true}}) {
+          aggregate { count }
+        }
+      }
+    `, { userId: user.value.id })
+    unreadCount.value = data.notifications_aggregate?.aggregate?.count ?? 0
+  } catch (e) {
+    console.error('Failed to fetch unread count:', e)
+  }
+}
+
+let interval: ReturnType<typeof setInterval>
+
+onMounted(() => {
+  fetchUnreadCount()
+  interval = setInterval(fetchUnreadCount, 30000)
+})
+
+onUnmounted(() => clearInterval(interval))
 </script>
