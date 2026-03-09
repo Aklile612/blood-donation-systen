@@ -1,7 +1,7 @@
 <template>
   <div class="min-h-screen bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100">
     <DonorSidebar />
-    <main class="lg:ml-72 min-h-screen flex flex-col">
+    <main class="lg:ml-64 min-h-screen flex flex-col">
       <DonorHeader />
       <div class="flex-1 p-6 md:p-8 max-w-5xl mx-auto w-full">
         <NuxtPage />
