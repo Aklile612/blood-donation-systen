@@ -29,6 +29,10 @@ body {
   font-variation-settings: 'FILL' 1;
 }
 
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
 .active-nav {
   background-color: rgba(229, 56, 71, 0.1);
   color: #e53847;
