@@ -176,7 +176,7 @@ onMounted(async () => {
     totalCount.value = data.total?.aggregate?.count || 0
     approvedCount.value = data.approved?.aggregate?.count || 0
 
-    // Use the backend eligibility endpoint
+    
     try {
       const elig = await apiFetch<{ days_left: number }>('/donors/eligibility')
       daysLeft.value = elig.days_left
