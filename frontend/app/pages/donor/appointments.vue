@@ -142,7 +142,7 @@ const handleBookAppointment = async () => {
       method: 'POST',
       body: {
         blood_bank_id: bookingForm.blood_bank_id,
-        preferred_date: bookingForm.preferred_date,
+        appointment_date: `${bookingForm.preferred_date}T00:00:00Z`,
       },
     })
     bookingSuccess.value = true
