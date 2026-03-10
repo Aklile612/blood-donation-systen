@@ -82,7 +82,7 @@
                   <span class="material-symbols-outlined">{{ showNew ? 'visibility_off' : 'visibility' }}</span>
                 </button>
               </div>
-              <!-- Password Strength Indicator -->
+              
               <div v-if="form.newPassword" class="mt-2">
                 <div class="flex justify-between items-center mb-1">
                   <span class="text-[10px] uppercase tracking-wider font-bold text-slate-400">Strength: {{ strengthLabel }}</span>
@@ -97,7 +97,7 @@
               </div>
             </div>
 
-            <!-- Confirm New Password -->
+            
             <div class="flex flex-col gap-2">
               <label class="text-sm font-semibold text-slate-700 dark:text-slate-300">Confirm New Password</label>
               <div class="relative group">
@@ -136,7 +136,7 @@
           </form>
         </div>
 
-        <!-- Security Info Footer inside card -->
+        
         <div class="bg-slate-50 dark:bg-slate-800/50 px-8 py-4 border-t border-slate-100 dark:border-slate-800">
           <div class="flex items-start gap-3">
             <span class="material-symbols-outlined text-slate-400 text-sm mt-0.5">info</span>
@@ -148,7 +148,7 @@
       </div>
     </main>
 
-    <!-- Footer -->
+    
     <footer class="w-full py-6 px-8 mt-auto border-t border-slate-200 dark:border-slate-800 text-center">
       <p class="text-sm text-slate-500 dark:text-slate-500">© 2026 Blood Bank System • Secure Staff Portal</p>
     </footer>

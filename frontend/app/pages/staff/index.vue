@@ -193,7 +193,7 @@ const maxStock = computed(() => {
   return Math.max(...bloodStock.value.map((b: any) => b.quantity), 1)
 })
 
-// Inventory Trends computed
+
 const trendBuckets = computed(() => {
   const days = Number(trendRange.value)
   const now = new Date()

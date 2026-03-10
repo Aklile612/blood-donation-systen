@@ -1,6 +1,6 @@
 <template>
   <div class="bg-background-light dark:bg-background-dark min-h-screen font-display text-slate-900 dark:text-slate-100 flex flex-col">
-    <!-- Top Navigation Bar -->
+    
     <header class="w-full border-b border-primary/10 bg-white/80 dark:bg-background-dark/80 backdrop-blur-md sticky top-0 z-50">
       <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
         <div class="flex items-center gap-3">
@@ -17,11 +17,11 @@
       </div>
     </header>
 
-    <!-- Main Content -->
+    
     <main class="flex-grow flex items-center justify-center p-6 md:p-12 bg-slate-50 dark:bg-background-dark">
       <div class="w-full max-w-[480px] bg-white dark:bg-slate-900 rounded-xl shadow-xl border border-primary/5 overflow-hidden">
         <div class="p-8 md:p-10">
-        <!-- Login Header -->
+        
         <div class="text-center mb-8">
           <h2 class="text-3xl font-black text-slate-900 dark:text-white mb-2">Staff Login</h2>
           <p class="text-slate-500 dark:text-slate-400 text-sm leading-relaxed">
@@ -33,9 +33,9 @@
           {{ error }}
         </div>
 
-        <!-- Login Form -->
+        
         <form class="space-y-6" @submit.prevent="handleLogin">
-          <!-- Email Field -->
+          
           <div class="space-y-2">
             <label class="block text-sm font-semibold text-slate-700 dark:text-slate-300">Email Address</label>
             <div class="relative">
@@ -50,7 +50,7 @@
             </div>
           </div>
 
-          <!-- Password Field -->
+          
           <div class="space-y-2">
             <label class="block text-sm font-semibold text-slate-700 dark:text-slate-300">Password</label>
             <div class="relative">
@@ -72,7 +72,7 @@
             </div>
           </div>
 
-          <!-- Remember Me & Forgot Password -->
+          
           <div class="flex items-center justify-between">
             <label class="flex items-center gap-2 cursor-pointer group">
               <input type="checkbox" class="rounded border-slate-300 text-primary focus:ring-primary/20" />
@@ -81,7 +81,7 @@
             <a class="text-xs font-bold text-primary hover:underline cursor-pointer">Forgot Password?</a>
           </div>
 
-          <!-- Submit Button -->
+          
           <button
             type="submit"
             :disabled="loading"
@@ -91,7 +91,7 @@
           </button>
         </form>
 
-        <!-- Security Badge -->
+        
         <div class="mt-8 flex items-center justify-center gap-2 text-slate-400 dark:text-slate-500">
           <span class="material-symbols-outlined text-sm">verified_user</span>
           <span class="text-[10px] uppercase tracking-widest font-bold">End-to-End Encrypted Session</span>
@@ -100,7 +100,7 @@
       </div>
     </main>
 
-    <!-- Footer -->
+    
     <footer class="w-full py-8 border-t border-slate-100 dark:border-slate-800 bg-white dark:bg-background-dark">
       <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-4">
         <p class="text-sm text-slate-400">© 2026 Blood Bank System. All rights reserved.</p>

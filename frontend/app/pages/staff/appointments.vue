@@ -1,6 +1,6 @@
 <template>
   <div class="space-y-8">
-    <!-- Summary Cards -->
+    
     <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
       <div class="bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm flex items-center gap-5">
         <div class="size-12 rounded-full bg-blue-50 dark:bg-blue-900/20 flex items-center justify-center text-blue-600">
@@ -31,9 +31,9 @@
       </div>
     </div>
 
-    <!-- Appointments Table -->
+    
     <div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
-      <!-- Filters -->
+      
       <div class="p-4 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center gap-4">
         <div class="relative flex-1 max-w-sm">
           <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-lg">search</span>
@@ -53,7 +53,7 @@
         </select>
       </div>
 
-      <!-- Table -->
+      
       <div class="overflow-x-auto">
         <table class="w-full text-left border-collapse">
           <thead>

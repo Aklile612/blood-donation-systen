@@ -1,6 +1,6 @@
 <template>
   <div class="space-y-8">
-    <!-- Header Cards -->
+    
     <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
       <div class="bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
         <div class="flex justify-between items-start mb-2">
@@ -25,7 +25,7 @@
       </div>
     </div>
 
-    <!-- Actions -->
+   
     <div class="flex items-center justify-between">
       <div class="flex gap-2">
         <button
@@ -52,7 +52,7 @@
       </button>
     </div>
 
-    <!-- Notification List -->
+    
     <div class="space-y-4">
       <div
         v-for="n in filteredNotifications"

@@ -164,7 +164,7 @@ const search = ref('')
 const bloodFilter = ref('')
 const statusFilter = ref('')
 
-// Walk-in form
+
 const walkinForm = ref({
   donor_id: '',
   hemoglobin: null as number | null,
@@ -213,7 +213,7 @@ async function submitWalkin() {
   }
 }
 
-// Recent donors
+
 const donors = ref<any[]>([])
 
 const filteredDonors = computed(() => {

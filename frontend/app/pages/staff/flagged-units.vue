@@ -1,6 +1,6 @@
 <template>
   <div class="space-y-8">
-    <!-- Summary Stats -->
+    
     <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
       <div class="bg-white dark:bg-slate-900 p-6 rounded-xl border border-primary/20 shadow-sm relative overflow-hidden">
         <div class="flex flex-col gap-1">
@@ -31,7 +31,7 @@
       </div>
     </div>
 
-    <!-- Filters -->
+    
     <div class="bg-white dark:bg-slate-900 p-4 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm flex flex-wrap items-center gap-4">
       <div class="relative flex-1 max-w-sm">
         <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400">search</span>
@@ -48,7 +48,7 @@
       </select>
     </div>
 
-    <!-- Main Table -->
+    
     <div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
       <table class="w-full text-left text-sm border-collapse">
         <thead>

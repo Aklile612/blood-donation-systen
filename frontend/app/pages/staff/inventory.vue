@@ -1,6 +1,6 @@
 <template>
   <div class="space-y-8">
-    <!-- Summary Cards -->
+    
     <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
       <div class="bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm flex items-center gap-4">
         <div class="size-12 rounded-full bg-emerald-100/50 dark:bg-emerald-900/20 flex items-center justify-center">
@@ -31,9 +31,9 @@
       </div>
     </div>
 
-    <!-- Inventory Table -->
+    
     <div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
-      <!-- Toolbar -->
+      
       <div class="p-4 border-b border-slate-200 dark:border-slate-800 flex flex-wrap gap-4 items-center justify-between">
         <div class="flex items-center gap-3 flex-1 min-w-[300px]">
           <div class="relative flex-1 max-w-md">
@@ -52,7 +52,7 @@
         </select>
       </div>
 
-      <!-- Table -->
+      
       <div class="overflow-x-auto">
         <table class="w-full text-left border-collapse">
           <thead class="bg-slate-50 dark:bg-slate-800/50 text-slate-500 text-xs font-semibold uppercase tracking-wider">

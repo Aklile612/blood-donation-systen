@@ -1,6 +1,6 @@
 <template>
   <div class="max-w-2xl space-y-8">
-    <!-- Profile Info -->
+    
     <div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
       <div class="p-6 border-b border-slate-200 dark:border-slate-800">
         <h2 class="text-lg font-bold flex items-center gap-2">
@@ -44,7 +44,7 @@
       </div>
     </div>
 
-    <!-- Security -->
+    
     <div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
       <div class="p-6 border-b border-slate-200 dark:border-slate-800">
         <h2 class="text-lg font-bold flex items-center gap-2">
@@ -68,7 +68,7 @@
       </div>
     </div>
 
-    <!-- App Preferences -->
+    
     <div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
       <div class="p-6 border-b border-slate-200 dark:border-slate-800">
         <h2 class="text-lg font-bold flex items-center gap-2">

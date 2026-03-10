@@ -201,10 +201,10 @@ const { apiFetch } = useApi()
 const bloodTypes = ['A+', 'A-', 'B+', 'B-', 'O+', 'O-', 'AB+', 'AB-']
 const tab = ref<'prescreen' | 'lab'>('prescreen')
 
-// Stats
+
 const stats = ref({ totalScreened: 0, passed: 0, flagged: 0 })
 
-// Pre-screen form
+
 const preForm = ref({ donation_id: '', hemoglobin: null as number | null, blood_pressure: '' })
 const preLoading = ref(false)
 const preMsg = ref('')
@@ -233,7 +233,7 @@ async function submitPreScreen() {
   }
 }
 
-// Lab results form
+
 const labForm = ref({ donation_id: '', blood_type: '' })
 const labHiv = ref(false)
 const labHep = ref(false)
@@ -277,7 +277,7 @@ async function submitLabResults() {
   }
 }
 
-// Health checks table
+
 const healthChecks = ref<any[]>([])
 const hcSearch = ref('')
 
