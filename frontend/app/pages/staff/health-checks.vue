@@ -60,15 +60,15 @@
           <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
             <div class="space-y-2">
               <label class="text-sm font-medium text-slate-700 dark:text-slate-300">Donation ID</label>
-              <input v-model="preForm.donation_id" type="text" class="w-full rounded-lg border-primary/20 bg-primary/5 focus:border-primary focus:ring-primary dark:bg-slate-800" placeholder="Enter donation UUID" required />
+              <input v-model="preForm.donation_id" type="text" class="w-full h-8 rounded-sm border-primary/20 bg-primary/5 focus:border-primary focus:ring-primary dark:bg-slate-800 pl-2" placeholder="Enter donation UUID" required />
             </div>
             <div class="space-y-2">
               <label class="text-sm font-medium text-slate-700 dark:text-slate-300">Hemoglobin (g/dL)</label>
-              <input v-model.number="preForm.hemoglobin" type="number" step="0.1" class="w-full rounded-lg border-primary/20 bg-primary/5 focus:border-primary focus:ring-primary dark:bg-slate-800" placeholder="12.5" required />
+              <input v-model.number="preForm.hemoglobin" type="number" step="0.1" class="w-full h-8 rounded-sm pl-2 border-primary/20 bg-primary/5 focus:border-primary focus:ring-primary dark:bg-slate-800" placeholder="12.5" required />
             </div>
             <div class="space-y-2">
               <label class="text-sm font-medium text-slate-700 dark:text-slate-300">Blood Pressure (mmHg)</label>
-              <input v-model="preForm.blood_pressure" type="text" class="w-full rounded-lg border-primary/20 bg-primary/5 focus:border-primary focus:ring-primary dark:bg-slate-800" placeholder="120/80" required />
+              <input v-model="preForm.blood_pressure" type="text" class="w-full h-8 rounded-sm pl-2 border-primary/20 bg-primary/5 focus:border-primary focus:ring-primary dark:bg-slate-800" placeholder="120/80" required />
             </div>
           </div>
           <div class="flex items-center justify-between">
