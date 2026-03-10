@@ -42,6 +42,53 @@
 
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
       <div class="lg:col-span-2 space-y-6">
+        <!-- Inventory Trends Chart -->
+        <div class="bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-100 dark:border-slate-800">
+          <div class="flex items-center justify-between mb-8">
+            <h4 class="font-bold text-lg">Inventory Trends</h4>
+            <select v-model="trendRange" class="text-sm bg-slate-50 dark:bg-slate-800 border-none rounded-lg focus:ring-0 py-1 pl-3 pr-8">
+              <option value="30">Last 30 Days</option>
+              <option value="7">Last 7 Days</option>
+            </select>
+          </div>
+          <div class="h-64 flex flex-col gap-4">
+            <div class="flex-1 relative flex items-end justify-between px-4">
+              <!-- Grid lines -->
+              <div class="absolute inset-0 flex flex-col justify-between pointer-events-none opacity-10">
+                <div class="w-full border-t border-slate-400"></div>
+                <div class="w-full border-t border-slate-400"></div>
+                <div class="w-full border-t border-slate-400"></div>
+                <div class="w-full border-t border-slate-400"></div>
+              </div>
+              <!-- SVG line chart -->
+              <svg class="absolute inset-0 h-full w-full" preserveAspectRatio="none" viewBox="0 0 800 200">
+                <defs>
+                  <linearGradient id="trendGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" style="stop-color:#e63746;stop-opacity:1" />
+                    <stop offset="100%" style="stop-color:#e63746;stop-opacity:0" />
+                  </linearGradient>
+                </defs>
+                <path :d="trendFillPath" fill="url(#trendGrad)" opacity="0.1" />
+                <path :d="trendLinePath" fill="none" stroke="#e63746" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+                <!-- Data points -->
+                <circle
+                  v-for="(pt, i) in trendPoints"
+                  :key="i"
+                  :cx="pt.x"
+                  :cy="pt.y"
+                  r="4"
+                  fill="#e63746"
+                  stroke="white"
+                  stroke-width="2"
+                />
+              </svg>
+            </div>
+            <div class="flex justify-between text-xs text-slate-400 font-medium px-2">
+              <span v-for="(label, i) in trendLabels" :key="i">{{ label }}</span>
+            </div>
+          </div>
+        </div>
+
         <!-- Quick Actions -->
         <div class="bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-100 dark:border-slate-800">
           <h4 class="font-bold text-lg mb-4">Quick Actions</h4>
@@ -138,10 +185,72 @@ const { query } = useGraphql()
 const stats = ref({ totalDonations: 0, unsafeUnits: 0, bookedAppointments: 0, registeredDonors: 0 })
 const recentDonations = ref<any[]>([])
 const bloodStock = ref<any[]>([])
+const allDonations = ref<any[]>([])
+const trendRange = ref('30')
 
 const maxStock = computed(() => {
   if (bloodStock.value.length === 0) return 100
   return Math.max(...bloodStock.value.map((b: any) => b.quantity), 1)
+})
+
+// Inventory Trends computed
+const trendBuckets = computed(() => {
+  const days = Number(trendRange.value)
+  const now = new Date()
+  const bucketCount = days === 7 ? 7 : 4
+  const bucketSize = days / bucketCount
+  const buckets = Array(bucketCount).fill(0)
+
+  for (const d of allDonations.value) {
+    if (!d.donation_date) continue
+    const dDate = new Date(d.donation_date)
+    const diffDays = (now.getTime() - dDate.getTime()) / (1000 * 60 * 60 * 24)
+    if (diffDays < 0 || diffDays > days) continue
+    const idx = Math.min(bucketCount - 1, Math.floor((days - diffDays) / bucketSize))
+    buckets[idx]++
+  }
+  return buckets
+})
+
+const trendLabels = computed(() => {
+  if (Number(trendRange.value) === 7) {
+    const labels: string[] = []
+    const now = new Date()
+    for (let i = 6; i >= 0; i--) {
+      const d = new Date(now.getTime() - i * 86400000)
+      labels.push(d.toLocaleDateString('en-US', { weekday: 'short' }))
+    }
+    return labels
+  }
+  return ['Week 1', 'Week 2', 'Week 3', 'Week 4']
+})
+
+const trendPoints = computed(() => {
+  const data = trendBuckets.value
+  if (data.length === 0) return []
+  const maxVal = Math.max(...data, 1)
+  const w = 800
+  const h = 200
+  const padding = 20
+  return data.map((v: number, i: number) => ({
+    x: padding + (i / (data.length - 1 || 1)) * (w - padding * 2),
+    y: h - padding - (v / maxVal) * (h - padding * 2),
+  }))
+})
+
+const trendLinePath = computed(() => {
+  const pts = trendPoints.value
+  if (pts.length === 0) return ''
+  return pts.map((p: any, i: number) => `${i === 0 ? 'M' : 'L'}${p.x},${p.y}`).join(' ')
+})
+
+const trendFillPath = computed(() => {
+  const pts = trendPoints.value
+  if (pts.length === 0) return ''
+  const first = pts[0]!
+  const last = pts[pts.length - 1]!
+  const line = pts.map((p: any, i: number) => `${i === 0 ? 'M' : 'L'}${p.x},${p.y}`).join(' ')
+  return `${line} L${last.x},200 L${first.x},200 Z`
 })
 
 function formatDate(d: string) {
@@ -185,6 +294,9 @@ onMounted(async () => {
             user { full_name }
           }
         }
+        all_donations: donations(where: {blood_bank_id: {_eq: $workplaceId}}) {
+          donation_date
+        }
         blood_inventory(where: {donation: {blood_bank_id: {_eq: $workplaceId}}}) {
           blood_type
           quantity
@@ -199,6 +311,7 @@ onMounted(async () => {
       registeredDonors: data.donors_aggregate?.aggregate?.count ?? 0,
     }
     recentDonations.value = data.donations || []
+    allDonations.value = data.all_donations || []
     bloodStock.value = data.blood_inventory || []
   } catch (e) {
     console.error('Dashboard fetch error:', e)
