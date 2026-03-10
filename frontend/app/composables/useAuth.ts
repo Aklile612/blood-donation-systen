@@ -4,6 +4,7 @@ interface User {
   email: string
   role: string
   first_login: boolean
+  workplace_id?: string
 }
 
 
@@ -31,6 +32,7 @@ function userFromJwt(token: string): User | null {
     email: (payload.email || '') as string,
     role: (hasuraClaims?.['x-hasura-default-role'] || 'donor') as string,
     first_login: false,
+    workplace_id: (hasuraClaims?.['x-hasura-workplace-id'] || '') as string,
   }
 }
 
@@ -65,12 +67,17 @@ export const useAuth = () => {
   }
 
   const loginStaff = async (email: string, password: string) => {
-    const res = await $fetch<{ token: string; user: User }>(`${config.public.apiBase}/login/staff`, {
+    const res = await $fetch<{ token: string; first_login: boolean; role: string; workplace_id: string }>(`${config.public.apiBase}/login/staff`, {
       method: 'POST',
       body: { email, password },
     })
     token.value = res.token
-    user.value = res.user || userFromJwt(res.token)
+    const decoded = userFromJwt(res.token)
+    if (decoded) {
+      decoded.first_login = res.first_login
+      decoded.workplace_id = res.workplace_id
+    }
+    user.value = decoded
     return res
   }
 
