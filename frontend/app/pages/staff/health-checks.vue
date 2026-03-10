@@ -90,11 +90,11 @@
           <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
             <div class="space-y-2">
               <label class="text-sm font-medium text-slate-700 dark:text-slate-300">Donation ID</label>
-              <input v-model="labForm.donation_id" type="text" class="w-full rounded-lg border-primary/20 bg-primary/5 focus:border-primary focus:ring-primary dark:bg-slate-800" placeholder="Enter donation UUID" required />
+              <input v-model="labForm.donation_id" type="text" class="w-full h-8 rounded-sm pl-2 border-primary/20 bg-primary/5 focus:border-primary focus:ring-primary dark:bg-slate-800" placeholder="Enter donation UUID" required />
             </div>
             <div class="space-y-2">
               <label class="text-sm font-medium text-slate-700 dark:text-slate-300">Blood Type</label>
-              <select v-model="labForm.blood_type" class="w-full rounded-lg border-primary/20 bg-primary/5 focus:border-primary focus:ring-primary dark:bg-slate-800" required>
+              <select v-model="labForm.blood_type" class="w-full rounded-sm h-8 pl-2 border-primary/20 bg-primary/5 focus:border-primary focus:ring-primary dark:bg-slate-800" required>
                 <option value="" disabled>Select Type</option>
                 <option v-for="bt in bloodTypes" :key="bt" :value="bt">{{ bt }}</option>
               </select>
