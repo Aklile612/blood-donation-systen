@@ -17,7 +17,7 @@
               <input
                 v-model="walkinForm.donor_id"
                 type="text"
-                class="w-full rounded-lg border-primary/20 bg-primary/5 focus:border-primary focus:ring-primary dark:bg-slate-800"
+                class="w-full rounded-sm h-8 pl-2 border-primary/20 bg-primary/5 focus:border-primary focus:ring-primary dark:bg-slate-800"
                 placeholder="Enter donor UUID"
                 required
               />
@@ -27,7 +27,7 @@
               <input
                 v-model="walkinForm.blood_pressure"
                 type="text"
-                class="w-full rounded-lg border-primary/20 bg-primary/5 focus:border-primary focus:ring-primary dark:bg-slate-800"
+                class="w-full rounded-sm h-8 pl-2 border-primary/20 bg-primary/5 focus:border-primary focus:ring-primary dark:bg-slate-800"
                 placeholder="120/80"
                 required
               />
@@ -43,7 +43,7 @@
                   v-model.number="walkinForm.hemoglobin"
                   type="number"
                   step="0.1"
-                  class="w-full rounded-lg border-primary/20 bg-white dark:bg-slate-800 focus:border-primary focus:ring-primary"
+                  class="w-full rounded-sm pl-2 h-8 border-primary/20 bg-white dark:bg-slate-800 focus:border-primary focus:ring-primary"
                   placeholder="12.5"
                   required
                 />

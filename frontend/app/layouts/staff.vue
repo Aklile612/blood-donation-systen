@@ -7,7 +7,7 @@
         <NuxtPage />
       </div>
       <footer class="p-8 mt-12 border-t border-slate-200 dark:border-slate-800 text-center">
-        <p class="text-xs text-slate-400">© 2026 Blood Bank Management System. All rights reserved.</p>
+        <p class="text-xs text-slate-400">© 2026 BloodLink Organization. All rights reserved.</p>
       </footer>
     </main>
   </div>

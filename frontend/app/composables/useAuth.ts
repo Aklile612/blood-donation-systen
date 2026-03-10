@@ -61,7 +61,7 @@ export const useAuth = () => {
       body: { email, password },
     })
     token.value = res.token
-    // Use the user from the response, but also ensure we can decode from token as fallback
+    
     user.value = res.user || userFromJwt(res.token)
     return res
   }

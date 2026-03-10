@@ -4,13 +4,10 @@
     :class="mobileOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'"
   >
     <div class="p-6 flex items-center gap-3">
-      <div class="size-10 bg-primary rounded-lg flex items-center justify-center text-white">
-        <span class="material-symbols-outlined text-2xl">bloodtype</span>
+      <div class="bg-primary rounded-lg p-1.5 text-white">
+        <span class="material-symbols-outlined text-2xl block">bloodtype</span>
       </div>
-      <div>
-        <h1 class="font-bold text-lg leading-tight">BloodBank</h1>
-        <p class="text-xs text-primary font-medium uppercase tracking-wider">Staff Portal</p>
-      </div>
+      <h2 class="text-xl font-bold tracking-tight text-primary">BloodLink</h2>
       <button class="ml-auto lg:hidden text-slate-400 hover:text-primary" @click="mobileOpen = false">
         <span class="material-symbols-outlined">close</span>
       </button>
