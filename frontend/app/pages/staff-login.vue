@@ -3,12 +3,12 @@
     
     <header class="w-full border-b border-primary/10 bg-white/80 dark:bg-background-dark/80 backdrop-blur-md sticky top-0 z-50">
       <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
-        <div class="flex items-center gap-3">
-          <div class="bg-primary p-1.5 rounded-lg text-white">
-            <span class="material-symbols-outlined text-2xl leading-none">bloodtype</span>
-          </div>
-          <h1 class="text-xl font-bold tracking-tight text-slate-900 dark:text-white">Blood Bank System</h1>
+        <div class="flex items-center gap-4 text-primary">
+        <div class="bg-primary rounded-lg p-1.5 text-white">
+          <span class="material-symbols-outlined text-2xl">bloodtype</span>
         </div>
+        <h2 class="text-lg font-bold tracking-tight">BloodLink</h2>
+      </div>
         <nav class="hidden md:flex items-center gap-8">
           <NuxtLink to="/" class="text-sm font-medium hover:text-primary transition-colors">Home</NuxtLink>
           <NuxtLink to="/login" class="text-sm font-medium hover:text-primary transition-colors">Donor Login</NuxtLink>
