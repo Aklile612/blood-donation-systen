@@ -41,13 +41,13 @@
         <span class="material-symbols-outlined">settings</span>
         <span class="font-medium text-sm">Settings</span>
       </NuxtLink>
-      <button
+      <NuxtLink to="/staff-login"
         class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-primary/5 hover:text-primary transition-colors w-full"
-        @click="logout"
+        
       >
         <span class="material-symbols-outlined">logout</span>
         <span class="font-medium text-sm">Logout</span>
-      </button>
+      </NuxtLink>
     </div>
   </aside>
 
