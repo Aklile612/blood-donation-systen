@@ -1,0 +1,79 @@
+<template>
+  <aside
+    class="w-64 bg-white dark:bg-slate-900 border-r border-primary/10 flex flex-col fixed h-full z-50 transition-transform duration-300"
+    :class="mobileOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'"
+  >
+    <div class="p-6 flex items-center gap-3">
+      <div class="bg-primary rounded-lg p-1.5 text-white">
+        <span class="material-symbols-outlined text-2xl block">local_hospital</span>
+      </div>
+      <h2 class="text-xl font-bold tracking-tight text-primary">BloodLink</h2>
+      <button class="ml-auto lg:hidden text-slate-400 hover:text-primary" @click="mobileOpen = false">
+        <span class="material-symbols-outlined">close</span>
+      </button>
+    </div>
+
+    <nav class="flex-1 px-4 py-4 space-y-1 overflow-y-auto scrollbar-hide" style="-ms-overflow-style: none; scrollbar-width: none;">
+      <NuxtLink
+        v-for="item in navItems"
+        :key="item.path"
+        :to="item.path"
+        class="flex items-center gap-3 px-3 py-2.5 rounded-lg transition-colors group"
+        :class="isActive(item.path)
+          ? 'bg-primary/10 text-primary border-r-[3px] border-primary'
+          : 'text-slate-600 dark:text-slate-400 hover:bg-primary/5 hover:text-primary'"
+        @click="mobileOpen = false"
+      >
+        <span class="material-symbols-outlined">{{ item.icon }}</span>
+        <span class="font-medium text-sm">{{ item.label }}</span>
+      </NuxtLink>
+    </nav>
+
+    <div class="p-4 border-t border-primary/5 space-y-1">
+      <NuxtLink
+        to="/hospital/settings"
+        class="flex items-center gap-3 px-3 py-2.5 rounded-lg transition-colors"
+        :class="isActive('/hospital/settings')
+          ? 'bg-primary/10 text-primary border-r-[3px] border-primary'
+          : 'text-slate-600 dark:text-slate-400 hover:bg-primary/5 hover:text-primary'"
+        @click="mobileOpen = false"
+      >
+        <span class="material-symbols-outlined">settings</span>
+        <span class="font-medium text-sm">Settings</span>
+      </NuxtLink>
+      <NuxtLink
+        to="/staff-login"
+        class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-primary/5 hover:text-primary transition-colors w-full"
+      >
+        <span class="material-symbols-outlined">logout</span>
+        <span class="font-medium text-sm">Logout</span>
+      </NuxtLink>
+    </div>
+  </aside>
+
+  <div
+    v-if="mobileOpen"
+    class="fixed inset-0 bg-black/40 z-40 lg:hidden"
+    @click="mobileOpen = false"
+  ></div>
+</template>
+
+<script setup lang="ts">
+const route = useRoute()
+
+const mobileOpen = useState<boolean>('hospital_sidebar_open', () => false)
+
+const navItems = [
+  { path: '/hospital', icon: 'dashboard', label: 'Dashboard' },
+  { path: '/hospital/blood-request', icon: 'water_drop', label: 'Blood Request' },
+  { path: '/hospital/inventory', icon: 'inventory_2', label: 'Inventory' },
+  { path: '/hospital/transfusions', icon: 'vaccines', label: 'Transfusion Records' },
+  { path: '/hospital/request-history', icon: 'history', label: 'Request History' },
+  { path: '/hospital/notifications', icon: 'notifications', label: 'Notifications' },
+]
+
+const isActive = (path: string) => {
+  if (path === '/hospital') return route.path === '/hospital'
+  return route.path.startsWith(path)
+}
+</script>
