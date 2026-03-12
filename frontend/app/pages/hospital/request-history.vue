@@ -28,9 +28,8 @@
               <select v-model="filters.status" class="px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-600 bg-white dark:bg-slate-700 text-sm focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none">
                 <option value="">All Statuses</option>
                 <option value="pending">Pending</option>
-                <option value="approved">Approved</option>
-                <option value="rejected">Rejected</option>
                 <option value="fulfilled">Fulfilled</option>
+                <option value="cancelled">Cancelled</option>
               </select>
             </div>
             <button @click="resetFilters" class="px-4 py-2 text-sm text-slate-600 dark:text-slate-400 hover:text-primary border border-slate-200 dark:border-slate-600 rounded-lg transition-colors">
@@ -168,10 +167,9 @@ function resetFilters() {
 
 function statusClasses(status: string) {
   switch (status?.toLowerCase()) {
-    case 'approved': return 'bg-emerald-50 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-400'
+    case 'fulfilled': return 'bg-emerald-50 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-400'
     case 'pending': return 'bg-amber-50 dark:bg-amber-900/30 text-amber-700 dark:text-amber-400'
-    case 'rejected': return 'bg-red-50 dark:bg-red-900/30 text-red-700 dark:text-red-400'
-    case 'fulfilled': return 'bg-blue-50 dark:bg-blue-900/30 text-blue-700 dark:text-blue-400'
+    case 'cancelled': return 'bg-red-50 dark:bg-red-900/30 text-red-700 dark:text-red-400'
     default: return 'bg-slate-100 dark:bg-slate-700 text-slate-600'
   }
 }
@@ -189,17 +187,17 @@ async function fetchHistory() {
           id blood_type quantity status request_date
         }
         total: blood_requests_aggregate(where: {hospital_id: {_eq: $hospitalId}}) { aggregate { count } }
-        approved: blood_requests_aggregate(where: {hospital_id: {_eq: $hospitalId}, status: {_eq: "approved"}}) { aggregate { count } }
+        fulfilled: blood_requests_aggregate(where: {hospital_id: {_eq: $hospitalId}, status: {_eq: "fulfilled"}}) { aggregate { count } }
         pending: blood_requests_aggregate(where: {hospital_id: {_eq: $hospitalId}, status: {_eq: "pending"}}) { aggregate { count } }
-        rejected: blood_requests_aggregate(where: {hospital_id: {_eq: $hospitalId}, status: {_eq: "rejected"}}) { aggregate { count } }
+        cancelled: blood_requests_aggregate(where: {hospital_id: {_eq: $hospitalId}, status: {_eq: "cancelled"}}) { aggregate { count } }
       }
     `, { hospitalId: user.value?.workplace_id })
 
     allRequests.value = data.blood_requests ?? []
     totalCount.value = data.total?.aggregate?.count ?? 0
-    approvedCount.value = data.approved?.aggregate?.count ?? 0
+    approvedCount.value = data.fulfilled?.aggregate?.count ?? 0
     pendingCount.value = data.pending?.aggregate?.count ?? 0
-    rejectedCount.value = data.rejected?.aggregate?.count ?? 0
+    rejectedCount.value = data.cancelled?.aggregate?.count ?? 0
   } catch (e) {
     console.error('Failed to fetch request history:', e)
   }
