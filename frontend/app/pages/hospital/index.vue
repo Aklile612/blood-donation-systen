@@ -128,12 +128,12 @@ const statsCards = computed(() => [
     sub: 'Pending requests',
   },
   {
-    label: 'Approved',
+    label: 'Fulfilled',
     value: totalApproved.value,
     icon: 'check_circle',
     iconBg: 'bg-emerald-50 dark:bg-emerald-900/20',
     iconColor: 'text-emerald-600',
-    sub: 'Approved requests',
+    sub: 'Fulfilled requests',
   },
   {
     label: 'Units Received',
@@ -155,10 +155,9 @@ const statsCards = computed(() => [
 
 function statusClasses(status: string) {
   switch (status?.toLowerCase()) {
-    case 'approved': return 'bg-emerald-50 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-400'
+    case 'fulfilled': return 'bg-emerald-50 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-400'
     case 'pending': return 'bg-amber-50 dark:bg-amber-900/30 text-amber-700 dark:text-amber-400'
-    case 'rejected': return 'bg-red-50 dark:bg-red-900/30 text-red-700 dark:text-red-400'
-    case 'fulfilled': return 'bg-blue-50 dark:bg-blue-900/30 text-blue-700 dark:text-blue-400'
+    case 'cancelled': return 'bg-red-50 dark:bg-red-900/30 text-red-700 dark:text-red-400'
     default: return 'bg-slate-100 dark:bg-slate-700 text-slate-600'
   }
 }
@@ -179,7 +178,7 @@ async function fetchDashboard() {
         active: blood_requests_aggregate(where: {hospital_id: {_eq: $hospitalId}, status: {_eq: "pending"}}) {
           aggregate { count }
         }
-        approved: blood_requests_aggregate(where: {hospital_id: {_eq: $hospitalId}, status: {_eq: "approved"}}) {
+        fulfilled: blood_requests_aggregate(where: {hospital_id: {_eq: $hospitalId}, status: {_eq: "fulfilled"}}) {
           aggregate { count }
         }
         transfusions_aggregate(where: {hospital_id: {_eq: $hospitalId}}) {
@@ -195,7 +194,7 @@ async function fetchDashboard() {
     `, { hospitalId: workplaceId })
 
     totalActiveRequests.value = data.active?.aggregate?.count ?? 0
-    totalApproved.value = data.approved?.aggregate?.count ?? 0
+    totalApproved.value = data.fulfilled?.aggregate?.count ?? 0
     totalTransfusions.value = data.transfusions_aggregate?.aggregate?.count ?? 0
     recentRequests.value = data.recent ?? []
     urgentRequests.value = data.urgent ?? []
