@@ -25,10 +25,10 @@
 
               <!-- Blood Request -->
               <div>
-                <label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">Linked Request <span class="text-red-500">*</span></label>
+                <label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">Linked Pending Request <span class="text-red-500">*</span></label>
                 <select v-model="form.request_id" required class="w-full px-4 py-2.5 rounded-lg border border-slate-200 dark:border-slate-600 bg-white dark:bg-slate-700 text-sm focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none">
-                  <option value="" disabled>Select a request</option>
-                  <option v-for="req in approvedRequests" :key="req.id" :value="req.id">
+                  <option value="" disabled>Select a pending request</option>
+                  <option v-for="req in pendingRequests" :key="req.id" :value="req.id">
                     {{ req.blood_type }} — {{ req.quantity }} units ({{ formatDate(req.request_date) }})
                   </option>
                 </select>
@@ -127,7 +127,7 @@ const successMsg = ref('')
 const errorMsg = ref('')
 const transfusions = ref<any[]>([])
 const availableUnits = ref<any[]>([])
-const approvedRequests = ref<any[]>([])
+const pendingRequests = ref<any[]>([])
 const currentPage = ref(1)
 const perPage = 10
 
@@ -152,7 +152,7 @@ async function fetchData() {
           id blood_inventory_id transfusion_date hospital_id
           blood_inventory { blood_type quantity is_safe }
         }
-        blood_requests(where: {hospital_id: {_eq: $hospitalId}, status: {_eq: "approved"}}, order_by: {request_date: desc}) {
+        blood_requests(where: {hospital_id: {_eq: $hospitalId}, status: {_eq: "pending"}}, order_by: {request_date: desc}) {
           id blood_type quantity request_date
         }
         blood_inventory(where: {is_safe: {_eq: true}}, order_by: {expiry_date: asc}) {
@@ -162,7 +162,7 @@ async function fetchData() {
     `, { hospitalId: workplaceId })
 
     transfusions.value = data.transfusions ?? []
-    approvedRequests.value = data.blood_requests ?? []
+    pendingRequests.value = data.blood_requests ?? []
     availableUnits.value = data.blood_inventory ?? []
   } catch (e) {
     console.error('Failed to fetch transfusion data:', e)
