@@ -54,7 +54,7 @@
             class="w-full h-12 px-4 rounded-lg border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 focus:ring-2 focus:ring-primary/20 focus:border-primary"
           />
         </div>
-        <div class="col-span-full flex gap-3">
+        <div class="col-span-full flex gap-3 mt-15">
           <button
             type="submit"
             :disabled="bookingLoading"
@@ -159,6 +159,15 @@ const handleBookAppointment = async () => {
 
 const loadData = async () => {
   if (!user.value?.id) return
+
+  // Fetch blood banks independently so an error on donations doesn't block the dropdown
+  try {
+    const bbData = await query<any>(`query { blood_banks { id name location } }`)
+    bloodBanks.value = bbData.blood_banks || []
+  } catch (e) {
+    console.error('Failed to fetch blood banks:', e)
+  }
+
   try {
     const data = await query<any>(`
       query($userId: uuid!) {
@@ -171,15 +180,10 @@ const loadData = async () => {
             name
           }
         }
-        blood_banks {
-          id
-          name
-        }
       }
     `, { userId: user.value.id })
 
     appointments.value = data.donations || []
-    bloodBanks.value = data.blood_banks || []
     totalCount.value = appointments.value.length
     const upcoming = appointments.value.filter((a: any) => a.status === 'booked')
     upcomingCount.value = upcoming.length
