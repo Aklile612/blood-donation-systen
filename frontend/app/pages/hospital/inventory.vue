@@ -177,10 +177,12 @@ function formatDate(d: string) {
 }
 
 async function fetchInventory() {
-  // Fetch grouped inventory from REST endpoint
+  // Fetch grouped inventory from REST endpoint — returns { "O+": 2, "A-": 1, ... }
   try {
-    const inv = await apiFetch('/hospital/inventory')
-    if (Array.isArray(inv)) {
+    const inv = await apiFetch<Record<string, number>>('/hospital/inventory')
+    if (inv && typeof inv === 'object' && !Array.isArray(inv)) {
+      inventorySummary.value = Object.entries(inv).map(([type, units]) => ({ type, units }))
+    } else if (Array.isArray(inv)) {
       inventorySummary.value = inv.map((i: any) => ({ type: i.blood_type, units: i.total_quantity ?? i.quantity ?? 0 }))
     }
   } catch (e) {
