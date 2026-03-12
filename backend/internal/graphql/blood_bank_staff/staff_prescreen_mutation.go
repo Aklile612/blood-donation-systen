@@ -35,7 +35,7 @@ is_safe: false
 }){
 id
 }
-update_donations_by_pk(pk_columns:{id: $donationID}, _set: {status: $status, donation_date: "now"}){
+update_donations_by_pk(pk_columns:{id: $donationID}, _set: {status: $status}){
 id
 status
 }
@@ -43,7 +43,7 @@ status
 `)
 
 	req.Var("donationID", donationID)
-	req.Var("status", "testing")
+	req.Var("status", "tested")
 	req.Var("hemoglobin", input.Hemoglobin)
 	req.Var("blood_pressure", input.BloodPressure)
 
