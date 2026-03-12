@@ -146,13 +146,23 @@ onMounted(async () => {
   try {
     const data = await query<any>(`
       query($workplaceId: uuid!) {
-        blood_inventory(where: {donation: {blood_bank_id: {_eq: $workplaceId}}}, order_by: {blood_type: asc}) {
+        blood_inventory(
+          where: {donation: {blood_bank_id: {_eq: $workplaceId}}}
+          order_by: {blood_type: asc}
+        ) {
           blood_type
           quantity
         }
       }
     `, { workplaceId: user.value.workplace_id })
-    inventory.value = data.blood_inventory || []
+
+   
+    const rows: any[] = data.blood_inventory || []
+    const grouped: Record<string, number> = {}
+    for (const row of rows) {
+      grouped[row.blood_type] = (grouped[row.blood_type] || 0) + (row.quantity || 0)
+    }
+    inventory.value = Object.entries(grouped).map(([blood_type, quantity]) => ({ blood_type, quantity }))
   } catch (e) {
     console.error('Inventory fetch error:', e)
   }
