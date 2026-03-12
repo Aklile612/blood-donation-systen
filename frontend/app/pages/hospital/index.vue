@@ -199,10 +199,13 @@ async function fetchDashboard() {
     recentRequests.value = data.recent ?? []
     urgentRequests.value = data.urgent ?? []
 
-    // Fetch inventory from backend REST endpoint
+    // Fetch inventory from backend REST endpoint — returns { "O+": 2, ... }
     try {
-      const inv = await apiFetch('/hospital/inventory')
-      if (Array.isArray(inv)) {
+      const inv = await apiFetch<Record<string, number>>('/hospital/inventory')
+      if (inv && typeof inv === 'object' && !Array.isArray(inv)) {
+        inventorySummary.value = Object.entries(inv).map(([type, units]) => ({ type, units }))
+        totalUnitsReceived.value = Object.values(inv).reduce((sum, u) => sum + u, 0)
+      } else if (Array.isArray(inv)) {
         inventorySummary.value = inv.map((i: any) => ({ type: i.blood_type, units: i.total_quantity ?? i.quantity ?? 0 }))
         totalUnitsReceived.value = inv.reduce((sum: number, i: any) => sum + (i.total_quantity ?? i.quantity ?? 0), 0)
       }
