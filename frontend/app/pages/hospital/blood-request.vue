@@ -104,10 +104,9 @@ const recentRequests = ref<any[]>([])
 
 function statusClasses(status: string) {
   switch (status?.toLowerCase()) {
-    case 'approved': return 'bg-emerald-50 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-400'
+    case 'fulfilled': return 'bg-emerald-50 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-400'
     case 'pending': return 'bg-amber-50 dark:bg-amber-900/30 text-amber-700 dark:text-amber-400'
-    case 'rejected': return 'bg-red-50 dark:bg-red-900/30 text-red-700 dark:text-red-400'
-    case 'fulfilled': return 'bg-blue-50 dark:bg-blue-900/30 text-blue-700 dark:text-blue-400'
+    case 'cancelled': return 'bg-red-50 dark:bg-red-900/30 text-red-700 dark:text-red-400'
     default: return 'bg-slate-100 dark:bg-slate-700 text-slate-600'
   }
 }
