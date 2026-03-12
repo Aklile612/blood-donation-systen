@@ -49,7 +49,7 @@ func RegisterDonerHandler(c *gin.Context){
 		c.JSON(http.StatusInternalServerError,gin.H{"error":"error saving doner","details": err.Error()})
 		return
 	}
-	token,err:= auth.GenerateJWT(user.ID,"doner","",user.Email,user.FullName)
+	token,err:= auth.GenerateJWT(user.ID,"donor","",user.Email,user.FullName)
 
 	if err!= nil{
 		c.JSON(http.StatusInternalServerError,gin.H{"error":"error generating token"})
