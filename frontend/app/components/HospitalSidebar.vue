@@ -5,7 +5,7 @@
   >
     <div class="p-6 flex items-center gap-3">
       <div class="bg-primary rounded-lg p-1.5 text-white">
-        <span class="material-symbols-outlined text-2xl block">local_hospital</span>
+        <span class="material-symbols-outlined text-2xl block">bloodtype</span>
       </div>
       <h2 class="text-xl font-bold tracking-tight text-primary">BloodLink</h2>
       <button class="ml-auto lg:hidden text-slate-400 hover:text-primary" @click="mobileOpen = false">
