@@ -11,14 +11,14 @@ import (
 
 func GetLastDonationDate(donerID, token string) (string, error) {
 	var resp struct {
-		Donations []struct {
-			DonationDate string `json:"donation_date"`
-		} `json:"donations"`
+		Donors []struct {
+			LastDonationDate string `json:"last_donation_date"`
+		} `json:"donors"`
 	}
 	req := hasura.NewRequest(`
-		query($userID:uuid!){
-			donations(where:{donor:{user_id:{_eq: $userID}}},order_by:{donation_date:desc},limit:1){
-				donation_date
+		query($userID: uuid!) {
+			donors(where: {user_id: {_eq: $userID}}, limit: 1) {
+				last_donation_date
 			}
 		}
 	`)
@@ -34,11 +34,11 @@ func GetLastDonationDate(donerID, token string) (string, error) {
 		return "", err
 	}
 
-	if len(resp.Donations) == 0 {
+	if len(resp.Donors) == 0 || resp.Donors[0].LastDonationDate == "" {
 		return "", nil
 	}
 
-	return resp.Donations[0].DonationDate, nil
+	return resp.Donors[0].LastDonationDate, nil
 
 }
 
@@ -48,14 +48,14 @@ func AdminGetLastDonationDate(donerID string) (string, error) {
     var adminSecret = config.LoadADMINSecret()
 
     var resp struct {
-        Donations []struct {
-            DonationDate string `json:"donation_date"`
-        } `json:"donations"`
+        Donors []struct {
+            LastDonationDate string `json:"last_donation_date"`
+        } `json:"donors"`
     }
     req := hasura.NewRequest(`
-        query($userID:uuid!){
-            donations(where:{donor:{user_id:{_eq: $userID}}},order_by:{donation_date:desc},limit:1){
-                donation_date
+        query($userID: uuid!) {
+            donors(where: {user_id: {_eq: $userID}}, limit: 1) {
+                last_donation_date
             }
         }
     `)
@@ -69,9 +69,9 @@ func AdminGetLastDonationDate(donerID string) (string, error) {
         return "", err
     }
 
-    if len(resp.Donations) == 0 {
+    if len(resp.Donors) == 0 || resp.Donors[0].LastDonationDate == "" {
         return "", nil
     }
 
-    return resp.Donations[0].DonationDate, nil
+    return resp.Donors[0].LastDonationDate, nil
 }
