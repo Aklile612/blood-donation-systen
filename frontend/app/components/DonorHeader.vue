@@ -9,10 +9,17 @@
     <div class="flex items-center gap-4">
       <div
         v-if="eligibility"
-        class="hidden md:flex bg-primary/10 px-4 py-2 rounded-lg items-center gap-2"
+        class="hidden md:flex px-4 py-2 rounded-lg items-center gap-2"
+        :class="eligibility.can_donate ? 'bg-green-100 dark:bg-green-900/30' : 'bg-orange-100 dark:bg-orange-900/30'"
       >
-        <span class="material-symbols-outlined text-primary text-sm">event</span>
-        <span class="text-xs font-bold text-primary uppercase tracking-wider">
+        <span
+          class="material-symbols-outlined text-sm"
+          :class="eligibility.can_donate ? 'text-green-600' : 'text-orange-500'"
+        >{{ eligibility.can_donate ? 'check_circle' : 'schedule' }}</span>
+        <span
+          class="text-xs font-bold uppercase tracking-wider"
+          :class="eligibility.can_donate ? 'text-green-700 dark:text-green-400' : 'text-orange-600 dark:text-orange-400'"
+        >
           {{ eligibility.can_donate ? 'Eligible Now' : `Next Eligible: ${nextEligibleDate}` }}
         </span>
       </div>
@@ -101,6 +108,10 @@ onMounted(() => {
   fetchUnreadCount()
   fetchEligibility()
   interval = setInterval(fetchUnreadCount, 30000)
+})
+
+watch(() => route.path, () => {
+  fetchEligibility()
 })
 
 onUnmounted(() => clearInterval(interval))
