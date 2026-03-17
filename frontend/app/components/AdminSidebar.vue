@@ -13,7 +13,7 @@
       </button>
     </div>
 
-    <!-- Admin Profile -->
+    
     <div class="px-6 py-4 border-b border-slate-100 dark:border-slate-800">
       <div class="flex items-center gap-3">
         <div class="size-10 rounded-full bg-primary/10 flex items-center justify-center text-primary font-bold text-sm">
