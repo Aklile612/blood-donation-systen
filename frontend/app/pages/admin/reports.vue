@@ -154,7 +154,7 @@ const donationsByType = computed(() => {
 const bankSummary = computed(() => {
   const banks: Record<string, { name: string; types: Record<string, number>; total: number }> = {}
   inventory.value.forEach((i: any) => {
-    const name = i.blood_bank?.name || 'Unknown'
+    const name = i.donation?.blood_bank?.name || 'Unknown'
     if (!banks[name]) banks[name] = { name, types: {}, total: 0 }
     banks[name].types[i.blood_type] = (banks[name].types[i.blood_type] || 0) + (i.quantity || 0)
     banks[name].total += i.quantity || 0
@@ -197,13 +197,15 @@ async function fetchReports() {
   try {
     const data = await gqlQuery<any>(`
       query {
-        donations(order_by: {created_at: desc}) {
-          id status created_at
+        donations(order_by: {appointment_date: desc}) {
+          id status appointment_date
           donor { blood_type }
         }
         blood_inventory {
           id blood_type quantity
-          blood_bank { name }
+          donation {
+            blood_bank { name }
+          }
         }
       }
     `)
