@@ -10,38 +10,41 @@ import (
 	hasura "github.com/machinebox/graphql"
 )
 
-func InsertUser(fullName, email, password, role string) (models.User,error){
-	var adminSecret= config.LoadADMINSecret()
-	isApproved := false
-	if role == "donor" {
-		isApproved = true
-	}
-	req:= hasura.NewRequest(`
-		mutation($full_name:String!,$email:String!,$password:String!,$role:user_role_enum!,$is_approved:Boolean!){
-			insert_users_one(object:{
-				full_name:$full_name,
-				email:$email,
-				password_hash:$password,
-				role:$role
-				is_approved:$is_approved
-			}){
-				id
-				full_name
-				email
-				role
-				is_approved	
-			}
-		}
-	`)
+func InsertUser(fullName, email, password, role string, phoneNumber string) (models.User,error){
+        var adminSecret= config.LoadADMINSecret()
+        isApproved := false
+        if role == "donor" {
+                isApproved = true
+        }
+        req:= hasura.NewRequest(`
+                mutation($full_name:String!,$email:String!,$password:String!,$role:user_role_enum!,$is_approved:Boolean!, $phone_number:String){
+                        insert_users_one(object:{
+                                full_name:$full_name,
+                                email:$email,
+                                password_hash:$password,
+                                role:$role
+                                is_approved:$is_approved
+                                phone_number:$phone_number
+                        }){
+                                id
+                                full_name
+                                email
+                                role
+                                phone_number
+                                is_approved
+                        }
+                }
+        `)
 
-	req.Var("full_name",fullName)
-	req.Var("email",email)
-	req.Var("password",password)
-	req.Var("role",role)
-	req.Var("is_approved", isApproved)
-	req.Header.Set("x-hasura-admin-secret",string(adminSecret))
+        req.Var("full_name",fullName)
+        req.Var("email",email)
+        req.Var("password",password)
+        req.Var("role",role)
+        req.Var("is_approved", isApproved)
+        req.Var("phone_number", phoneNumber)
+        req.Header.Set("x-hasura-admin-secret",string(adminSecret))
 
-	var resp struct{
+        var resp struct{
 		InsertUser models.User	`json:"insert_users_one"`
 	}
 
