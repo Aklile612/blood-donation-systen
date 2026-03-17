@@ -23,9 +23,9 @@
         <div class="p-8 md:p-10">
         
         <div class="text-center mb-8">
-          <h2 class="text-3xl font-black text-slate-900 dark:text-white mb-2">Staff Login</h2>
+          <h2 class="text-3xl font-black text-slate-900 dark:text-white mb-2">Staff & Admin Login</h2>
           <p class="text-slate-500 dark:text-slate-400 text-sm leading-relaxed">
-            Enter your email and password to access the Blood Bank Management System dashboard.
+            Enter your email and password to access the platform dashboard.
           </p>
         </div>
 
@@ -131,6 +131,8 @@ const handleLogin = async () => {
     const res = await loginStaff(form.email, form.password)
     if (res.first_login) {
       navigateTo('/staff/change-password')
+    } else if (res.role === 'admin') {
+      navigateTo('/admin')
     } else if (res.role === 'blood_bank_staff') {
       navigateTo('/staff')
     } else if (res.role === 'hospital_staff') {
