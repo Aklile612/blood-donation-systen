@@ -158,9 +158,10 @@
               >
                 {{ loading ? 'Registering...' : 'Register as Donor' }}
               </button>
-              <NuxtLink to="/login" class="w-full h-12 flex items-center justify-center bg-transparent text-slate-500 hover:text-slate-700 dark:text-slate-400 font-semibold transition-all">
-                Already have an account? Login
-              </NuxtLink>
+               <p class="text-center text-sm text-slate-500">
+              Already have an account?
+              <NuxtLink to="/login" class="text-primary font-bold hover:underline">Login</NuxtLink>
+            </p>
             </div>
           </form>
         </div>
