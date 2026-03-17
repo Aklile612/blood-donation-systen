@@ -59,8 +59,13 @@
           <p class="text-sm text-slate-500">Record hemoglobin and blood pressure for a booked donation. Status will change to "testing".</p>
           <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
             <div class="space-y-2">
-              <label class="text-sm font-medium text-slate-700 dark:text-slate-300">Donation ID</label>
-              <input v-model="preForm.donation_id" type="text" class="w-full h-8 rounded-sm border-primary/20 bg-primary/5 focus:border-primary focus:ring-primary dark:bg-slate-800 pl-2" placeholder="Enter donation UUID" required />
+              <label class="text-sm font-medium text-slate-700 dark:text-slate-300">Donation / Donor (Booked)</label>
+              <select v-model="preForm.donation_id" class="w-full h-8 rounded-sm pl-2 border-primary/20 bg-primary/5 focus:border-primary focus:ring-primary dark:bg-slate-800" required>
+                <option value="" disabled>Select booked donation</option>
+                <option v-for="d in pendingDonations" :key="d.id" :value="d.id">
+                  {{ d.donor?.user?.full_name || 'Unknown' }} ({{ d.donor?.user?.email }})
+                </option>
+              </select>
             </div>
             <div class="space-y-2">
               <label class="text-sm font-medium text-slate-700 dark:text-slate-300">Hemoglobin (g/dL)</label>
@@ -89,8 +94,13 @@
           <p class="text-sm text-slate-500">Add disease screening results and blood type for a donation in "testing" status. This will finalize the donation as approved or rejected.</p>
           <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
             <div class="space-y-2">
-              <label class="text-sm font-medium text-slate-700 dark:text-slate-300">Donation ID</label>
-              <input v-model="labForm.donation_id" type="text" class="w-full h-8 rounded-sm pl-2 border-primary/20 bg-primary/5 focus:border-primary focus:ring-primary dark:bg-slate-800" placeholder="Enter donation UUID" required />
+              <label class="text-sm font-medium text-slate-700 dark:text-slate-300">Donation / Donor (Testing)</label>
+              <select v-model="labForm.donation_id" class="w-full h-8 rounded-sm pl-2 border-primary/20 bg-primary/5 focus:border-primary focus:ring-primary dark:bg-slate-800" required>
+                <option value="" disabled>Select donation in testing</option>
+                <option v-for="d in testingDonations" :key="d.id" :value="d.id">
+                  {{ d.donor?.user?.full_name || 'Unknown' }} ({{ d.donor?.user?.email }})
+                </option>
+              </select>
             </div>
             <div class="space-y-2">
               <label class="text-sm font-medium text-slate-700 dark:text-slate-300">Blood Type</label>
@@ -201,6 +211,8 @@ const { apiFetch } = useApi()
 const bloodTypes = ['A+', 'A-', 'B+', 'B-', 'O+', 'O-', 'AB+', 'AB-']
 const tab = ref<'prescreen' | 'lab'>('prescreen')
 
+const pendingDonations = ref<any[]>([])
+const testingDonations = ref<any[]>([])
 
 const stats = ref({ totalScreened: 0, passed: 0, flagged: 0 })
 
@@ -225,6 +237,7 @@ async function submitPreScreen() {
     })
     preMsg.value = res.message || 'Pre-screen recorded'
     preForm.value = { donation_id: '', hemoglobin: null, blood_pressure: '' }
+    fetchData()
   } catch (e: any) {
     preError.value = true
     preMsg.value = e?.data?.error || e?.message || 'Failed to record pre-screen'
@@ -299,6 +312,20 @@ async function fetchData() {
   try {
     const data = await gql<any>(`
       query($workplaceId: uuid!) {
+        pending_donations: donations(where: {blood_bank_id: {_eq: $workplaceId}, status: {_eq: "booked"}}) {
+          id
+          donor {
+            blood_type
+            user { full_name email }
+          }
+        }
+        testing_donations: donations(where: {blood_bank_id: {_eq: $workplaceId}, status: {_eq: "testing"}}) {
+          id
+          donor {
+            blood_type
+            user { full_name email }
+          }
+        }
         health_checks_aggregate(where: {donation: {blood_bank_id: {_eq: $workplaceId}}}) {
           aggregate { count }
         }
@@ -325,6 +352,9 @@ async function fetchData() {
         }
       }
     `, { workplaceId: user.value.workplace_id })
+
+    pendingDonations.value = data.pending_donations || []
+    testingDonations.value = data.testing_donations || []
 
     stats.value = {
       totalScreened: data.health_checks_aggregate?.aggregate?.count ?? 0,
