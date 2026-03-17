@@ -11,7 +11,7 @@ import (
 	"github.com/gin-gonic/gin"
 )
 
-// Event payload from Hasura
+
 type HasuraEvent struct {
 	Event struct {
 		Data struct {
@@ -24,7 +24,7 @@ type HasuraEvent struct {
 	} `json:"event"`
 }
 
-// Handler to send staff welcome email
+
 func SendStaffEmailHandler(c *gin.Context) {
 	var event HasuraEvent
 	err := c.ShouldBindBodyWithJSON(&event)
@@ -36,7 +36,7 @@ func SendStaffEmailHandler(c *gin.Context) {
 	userId := event.Event.Data.New.UserID
 	staffRole := event.Event.Data.New.StaffRole
 
-	// Fetch user by ID
+	
 	user, err := graphql.GetUserByID(userId)
 	if err != nil || user.ID == "" {
 		log.Println("user not found for this staff email")
@@ -44,7 +44,7 @@ func SendStaffEmailHandler(c *gin.Context) {
 		return
 	}
 
-	// Compose email (HTML)
+	
 	subject := fmt.Sprintf("Welcome to Blood Donation System (%s)", staffRole)
 	body := fmt.Sprintf(`
 	<html>
@@ -58,7 +58,7 @@ func SendStaffEmailHandler(c *gin.Context) {
 	</html>
 	`, user.FullName, staffRole, user.Email, "Temp1234!")
 
-	// Send email
+	
 	err = SendEmail(user.Email, subject, body)
 	if err != nil {
 		log.Printf("failed to send email: %v", err)
@@ -69,14 +69,14 @@ func SendStaffEmailHandler(c *gin.Context) {
 	c.JSON(200, gin.H{"message": "Staff email sent successfully"})
 }
 
-// SendEmail sends an email using Gmail SMTP with HTML content
+
 func SendEmail(to, subject, body string) error {
 	from := "aklileansa@gmail.com"
 	password := string(config.LoadSTMPPassword())
 	smtpHost := "smtp.gmail.com"
 	smtpPort := "587"
 
-	// Compose HTML email with headers
+	
 	msg := []byte("From: " + from + "\r\n" +
 		"To: " + to + "\r\n" +
 		"Subject: " + subject + "\r\n" +
@@ -84,10 +84,10 @@ func SendEmail(to, subject, body string) error {
 		"Content-Type: text/html; charset=\"UTF-8\"\r\n\r\n" +
 		body + "\r\n")
 
-	// Authentication
+	
 	auth := smtp.PlainAuth("", from, password, smtpHost)
 
-	// Send email
+	
 	err := smtp.SendMail(smtpHost+":"+smtpPort, auth, from, []string{to}, msg)
 	if err != nil {
 		log.Printf("failed to send email: %v", err)
