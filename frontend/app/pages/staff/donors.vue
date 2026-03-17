@@ -13,14 +13,17 @@
           <!-- Primary Info -->
           <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div class="space-y-2">
-              <label class="text-sm font-medium text-slate-700 dark:text-slate-300">Donor ID</label>
-              <input
+              <label class="text-sm font-medium text-slate-700 dark:text-slate-300">Donor</label>
+              <select
                 v-model="walkinForm.donor_id"
-                type="text"
                 class="w-full rounded-sm h-8 pl-2 border-primary/20 bg-primary/5 focus:border-primary focus:ring-primary dark:bg-slate-800"
-                placeholder="Enter donor UUID"
                 required
-              />
+              >
+                <option value="" disabled>Select a donor...</option>
+                <option v-for="d in availableDonors" :key="d.id" :value="d.id">
+                  {{ d.user?.full_name || 'Unknown' }} ({{ d.blood_type }})({{ d.user?.email || 'Unknown' }})
+                </option>
+              </select>
             </div>
             <div class="space-y-2">
               <label class="text-sm font-medium text-slate-700 dark:text-slate-300">Blood Pressure (mmHg)</label>
@@ -163,6 +166,7 @@ const bloodTypes = ['A+', 'A-', 'B+', 'B-', 'O+', 'O-', 'AB+', 'AB-']
 const search = ref('')
 const bloodFilter = ref('')
 const statusFilter = ref('')
+const availableDonors = ref<any[]>([])
 
 
 const walkinForm = ref({
@@ -265,9 +269,15 @@ async function fetchDonors() {
             user { full_name }
           }
         }
+        donors {
+          id
+          blood_type
+          user { full_name email }
+        }
       }
     `, { workplaceId: user.value?.workplace_id })
     donors.value = data.donations || []
+    availableDonors.value = data.donors || []
   } catch (e) {
     console.error('Fetch donors error:', e)
   }
