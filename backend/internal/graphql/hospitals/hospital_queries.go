@@ -10,30 +10,33 @@ import (
 
 
 func FetchAvailableUnits(bloodType,token string)([]models.InventoryUnit,error){
-	var resp struct{
+        var resp struct{
 
-		Units []models.InventoryUnit `json:"blood_inventory"`
-	}
+                Units []models.InventoryUnit `json:"blood_inventory"`
+        }
 
-	req:= hasura.NewRequest(`
-		query($blood_type: String!){
-			blood_inventory(
-				where: {
-					blood_type: $blood_type,
-					is_safe: {_eq: true},
-					expiry_date: {_gt:now()},
-					quantity: {_gt: 0}
-				},
-				order_by: {collection_date: asc}
-			){
-				id
-				quantity	
-			}
-		}
-	`)
+        req:= hasura.NewRequest(`
+                query($blood_type: String!){
+                        blood_inventory(
+                                where: {
+                                        blood_type: {_eq: $blood_type},
+                                        is_safe: {_eq: true},
+                                        _or: [
+                                                { expiry_date: {_gt: "now()"} },
+                                                { expiry_date: {_is_null: true} }
+                                        ],
+                                        quantity: {_gt: 0}
+                                },
+                                order_by: {collection_date: asc}
+                        ){
+                                id
+                                quantity
+                        }
+                }
+        `)
 
-	req.Var("blood_type", bloodType)
-	req.Header.Set("Authorization", token)
+        req.Var("blood_type", bloodType)
+        req.Header.Set("Authorization", token)
 
 	err := graphql.Client.Run(context.Background(),req,&resp)
 
@@ -46,20 +49,22 @@ func FetchAvailableUnits(bloodType,token string)([]models.InventoryUnit,error){
 }
 
 func GetGroupedInventory(bloodTypeFilter, token string) (map[string]int, error) {
-	req := hasura.NewRequest(`
-		query {
-			blood_inventory(where: {
-				is_safe: {_eq: true},
-				expiry_date: {_gt: "now()"},
-				quantity: {_gt: 0}
-			}) {
-				blood_type
-				quantity
-			}
-		}
-	`)
-
-	req.Header.Set("Authorization", token)
+        req := hasura.NewRequest(`
+                query {
+                        blood_inventory(where: {
+                                is_safe: {_eq: true},
+                                _or: [
+                                        { expiry_date: {_gt: "now()"} },
+                                        { expiry_date: {_is_null: true} }
+                                ],
+                                quantity: {_gt: 0}
+                        }) {
+                                blood_type
+                                quantity
+                        }
+                }
+        `)
+        req.Header.Set("Authorization", token)
 
 	var resp struct {
 		Inventory []struct {
