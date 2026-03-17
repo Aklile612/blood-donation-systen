@@ -85,6 +85,7 @@ export const useAuth = () => {
     full_name: string
     email: string
     password: string
+    phone_number: string
     fayda_id: string
     blood_type: string
     date_of_birth: string
