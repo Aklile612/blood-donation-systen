@@ -8,14 +8,12 @@ import (
 	hasura "github.com/machinebox/graphql"
 )
 
+func FetchAvailableUnits(bloodType, token string) ([]models.InventoryUnit, error) {
+	var resp struct {
+		Units []models.InventoryUnit `json:"blood_inventory"`
+	}
 
-func FetchAvailableUnits(bloodType,token string)([]models.InventoryUnit,error){
-        var resp struct{
-
-                Units []models.InventoryUnit `json:"blood_inventory"`
-        }
-
-        req:= hasura.NewRequest(`
+	req := hasura.NewRequest(`
                 query($blood_type: String!){
                         blood_inventory(
                                 where: {
@@ -35,21 +33,21 @@ func FetchAvailableUnits(bloodType,token string)([]models.InventoryUnit,error){
                 }
         `)
 
-        req.Var("blood_type", bloodType)
-        req.Header.Set("Authorization", token)
+	req.Var("blood_type", bloodType)
+	req.Header.Set("Authorization", token)
 
-	err := graphql.Client.Run(context.Background(),req,&resp)
+	err := graphql.Client.Run(context.Background(), req, &resp)
 
-	if err != nil{
-		return nil,err
-	} 
+	if err != nil {
+		return nil, err
+	}
 
-	return resp.Units,nil
+	return resp.Units, nil
 
 }
 
 func GetGroupedInventory(bloodTypeFilter, token string) (map[string]int, error) {
-        req := hasura.NewRequest(`
+	req := hasura.NewRequest(`
                 query {
                         blood_inventory(where: {
                                 is_safe: {_eq: true},
@@ -64,7 +62,7 @@ func GetGroupedInventory(bloodTypeFilter, token string) (map[string]int, error) 
                         }
                 }
         `)
-        req.Header.Set("Authorization", token)
+	req.Header.Set("Authorization", token)
 
 	var resp struct {
 		Inventory []struct {
@@ -101,11 +99,11 @@ func GetDonorIDFromInventory(inventoryID, token string) (string, error) {
 			}
 		}
 	`)
-	
+
 	req.Var("id", inventoryID)
 	req.Header.Set("Authorization", token)
 	req.Header.Set("x-hasura-admin-secret", token)
-	
+
 	var resp struct {
 		BloodInventory *struct {
 			Donation struct {
@@ -115,15 +113,15 @@ func GetDonorIDFromInventory(inventoryID, token string) (string, error) {
 			} `json:"donation"`
 		} `json:"blood_inventory_by_pk"`
 	}
-	
+
 	err := graphql.Client.Run(context.Background(), req, &resp)
 	if err != nil {
 		return "", err
 	}
-	
+
 	if resp.BloodInventory == nil || resp.BloodInventory.Donation.Donor.UserID == "" {
 		return "", nil // Not found
 	}
-	
+
 	return resp.BloodInventory.Donation.Donor.UserID, nil
 }
