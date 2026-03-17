@@ -46,7 +46,7 @@
           </thead>
           <tbody class="divide-y divide-slate-100 dark:divide-slate-800 text-sm">
             <tr v-for="item in filteredInventory" :key="item.id" class="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
-              <td class="px-6 py-4 font-medium">{{ item.blood_bank?.name || '—' }}</td>
+              <td class="px-6 py-4 font-medium">{{ item.donation?.blood_bank?.name || '—' }}</td>
               <td class="px-4 py-4">
                 <span class="px-2 py-0.5 rounded bg-primary/10 text-primary font-bold text-xs">{{ item.blood_type }}</span>
               </td>
@@ -57,7 +57,7 @@
                   :class="item.quantity > 20 ? 'bg-emerald-100 text-emerald-700' : item.quantity > 5 ? 'bg-amber-100 text-amber-700' : 'bg-red-100 text-red-700'"
                 >{{ item.quantity > 20 ? 'Sufficient' : item.quantity > 5 ? 'Low' : 'Critical' }}</span>
               </td>
-              <td class="px-4 py-4 text-slate-400 text-xs">{{ formatDate(item.updated_at || item.created_at) }}</td>
+              <td class="px-4 py-4 text-slate-400 text-xs">{{ formatDate(item.collection_date) }}</td>
             </tr>
             <tr v-if="filteredInventory.length === 0">
               <td colspan="5" class="px-6 py-8 text-center text-slate-400">No inventory data found.</td>
@@ -81,13 +81,13 @@ const typeFilter = ref('')
 const bloodTypes = ['A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-']
 
 const bankNames = computed(() => {
-  const names = new Set(inventory.value.map((i: any) => i.blood_bank?.name).filter(Boolean))
+  const names = new Set(inventory.value.map((i: any) => i.donation?.blood_bank?.name).filter(Boolean))
   return [...names].sort()
 })
 
 const filteredInventory = computed(() => {
   return inventory.value.filter((i: any) => {
-    const matchBank = !bankFilter.value || i.blood_bank?.name === bankFilter.value
+    const matchBank = !bankFilter.value || i.donation?.blood_bank?.name === bankFilter.value
     const matchType = !typeFilter.value || i.blood_type === typeFilter.value
     return matchBank && matchType
   })
@@ -107,8 +107,10 @@ async function fetchInventory() {
     const data = await gqlQuery<any>(`
       query {
         blood_inventory(order_by: {blood_type: asc}) {
-          id blood_type quantity updated_at created_at
-          blood_bank { name }
+          id blood_type quantity collection_date
+          donation {
+            blood_bank { name }
+          }
         }
       }
     `)
