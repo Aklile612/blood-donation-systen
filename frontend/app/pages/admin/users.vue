@@ -54,8 +54,8 @@
               <td class="px-4 py-4">
                 <span
                   class="px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase"
-                  :class="user.is_active !== false ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-400' : 'bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-400'"
-                >{{ user.is_active !== false ? 'Active' : 'Inactive' }}</span>
+                  :class="user.is_approved !== false ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-400' : 'bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-400'"
+                >{{ user.is_approved !== false ? 'Approved' : 'Pending' }}</span>
               </td>
               <td class="px-4 py-4 text-slate-400 text-xs">{{ formatDate(user.created_at) }}</td>
             </tr>
@@ -106,7 +106,7 @@ async function fetchUsers() {
     const data = await gqlQuery<any>(`
       query {
         users(order_by: {created_at: desc}) {
-          id full_name email role is_active created_at
+          id full_name email role is_approved created_at
         }
       }
     `)
