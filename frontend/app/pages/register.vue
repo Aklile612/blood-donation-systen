@@ -53,6 +53,17 @@
               </div>
 
               <div>
+                <label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-2">Phone Number</label>
+                <input
+                  v-model="form.phone_number"
+                  type="tel"
+                  required
+                  placeholder="+251..."
+                  class="w-full h-12 px-4 rounded-lg border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-slate-100 focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all"
+                />
+              </div>
+
+              <div>
                 <label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-2">Fayda ID</label>
                 <input
                   v-model="form.fayda_id"
@@ -171,6 +182,7 @@ const form = reactive({
   full_name: '',
   email: '',
   password: '',
+  phone_number: '',
   fayda_id: '',
   blood_type: '',
   date_of_birth: '',
@@ -205,6 +217,7 @@ const handleRegister = async () => {
       full_name: form.full_name,
       email: form.email,
       password: form.password,
+      phone_number: form.phone_number,
       fayda_id: form.fayda_id,
       blood_type: form.blood_type,
       date_of_birth: form.date_of_birth,
