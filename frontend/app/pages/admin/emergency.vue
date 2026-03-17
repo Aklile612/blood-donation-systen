@@ -103,15 +103,15 @@
           </thead>
           <tbody class="divide-y divide-slate-100 dark:divide-slate-800 text-sm">
             <tr v-for="n in sentNotifications" :key="n.id" class="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
-              <td class="px-6 py-4 max-w-xs truncate">{{ n.message }}</td>
+              <td class="px-6 py-4 max-w-xs truncate">{{ n.content }}</td>
               <td class="px-4 py-4 text-slate-500">{{ n.user?.full_name || n.user?.email || '—' }}</td>
               <td class="px-4 py-4">
                 <span
                   class="px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase"
-                  :class="n.is_read ? 'bg-slate-100 text-slate-500' : 'bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-400'"
-                >{{ n.is_read ? 'Read' : 'Unread' }}</span>
+                  :class="n.read_at ? 'bg-slate-100 text-slate-500' : 'bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-400'"
+                >{{ n.read_at ? 'Read' : 'Unread' }}</span>
               </td>
-              <td class="px-4 py-4 text-slate-400 text-xs">{{ formatDate(n.created_at) }}</td>
+              <td class="px-4 py-4 text-slate-400 text-xs">{{ formatDate(n.sent_at) }}</td>
             </tr>
             <tr v-if="sentNotifications.length === 0">
               <td colspan="4" class="px-6 py-8 text-center text-slate-400">No notifications sent yet.</td>
@@ -162,8 +162,8 @@ async function fetchNotifications() {
   try {
     const data = await gqlQuery<any>(`
       query {
-        notifications(order_by: {created_at: desc}, limit: 50) {
-          id message is_read created_at
+        notifications(order_by: {sent_at: desc}, limit: 50) {
+          id content read_at sent_at
           user { full_name email }
         }
         donors_aggregate {
