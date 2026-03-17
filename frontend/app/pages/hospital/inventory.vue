@@ -177,19 +177,7 @@ function formatDate(d: string) {
 }
 
 async function fetchInventory() {
-  // Fetch grouped inventory from REST endpoint — returns { "O+": 2, "A-": 1, ... }
-  try {
-    const inv = await apiFetch<Record<string, number>>('/hospital/inventory')
-    if (inv && typeof inv === 'object' && !Array.isArray(inv)) {
-      inventorySummary.value = Object.entries(inv).map(([type, units]) => ({ type, units }))
-    } else if (Array.isArray(inv)) {
-      inventorySummary.value = inv.map((i: any) => ({ type: i.blood_type, units: i.total_quantity ?? i.quantity ?? 0 }))
-    }
-  } catch (e) {
-    console.error('Failed to fetch inventory summary:', e)
-  }
-
-  // Fetch detailed units from GraphQL
+  
   try {
     const data = await gqlQuery<any>(`
       query {
@@ -199,6 +187,22 @@ async function fetchInventory() {
       }
     `)
     allUnits.value = data.blood_inventory ?? []
+
+    
+    const summaryMap: Record<string, number> = {}
+    const now = Date.now()
+    
+    for (const u of allUnits.value) {
+      if (!u.is_safe || u.quantity <= 0) continue
+      if (u.expiry_date && new Date(u.expiry_date).getTime() <= now) continue
+      
+      summaryMap[u.blood_type] = (summaryMap[u.blood_type] || 0) + u.quantity
+    }
+    
+    inventorySummary.value = Object.entries(summaryMap)
+      .map(([type, units]) => ({ type, units }))
+      .sort((a, b) => b.units - a.units)
+
   } catch (e) {
     console.error('Failed to fetch blood inventory:', e)
   }
