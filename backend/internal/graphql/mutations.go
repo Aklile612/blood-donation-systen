@@ -10,13 +10,13 @@ import (
 	hasura "github.com/machinebox/graphql"
 )
 
-func InsertUser(fullName, email, password, role string, phoneNumber string) (models.User,error){
-        var adminSecret= config.LoadADMINSecret()
-        isApproved := false
-        if role == "donor" {
-                isApproved = true
-        }
-        req:= hasura.NewRequest(`
+func InsertUser(fullName, email, password, role string, phoneNumber string) (models.User, error) {
+	var adminSecret = config.LoadADMINSecret()
+	isApproved := false
+	if role == "donor" {
+		isApproved = true
+	}
+	req := hasura.NewRequest(`
                 mutation($full_name:String!,$email:String!,$password:String!,$role:user_role_enum!,$is_approved:Boolean!, $phone_number:String){
                         insert_users_one(object:{
                                 full_name:$full_name,
@@ -36,23 +36,23 @@ func InsertUser(fullName, email, password, role string, phoneNumber string) (mod
                 }
         `)
 
-        req.Var("full_name",fullName)
-        req.Var("email",email)
-        req.Var("password",password)
-        req.Var("role",role)
-        req.Var("is_approved", isApproved)
-        req.Var("phone_number", phoneNumber)
-        req.Header.Set("x-hasura-admin-secret",string(adminSecret))
+	req.Var("full_name", fullName)
+	req.Var("email", email)
+	req.Var("password", password)
+	req.Var("role", role)
+	req.Var("is_approved", isApproved)
+	req.Var("phone_number", phoneNumber)
+	req.Header.Set("x-hasura-admin-secret", string(adminSecret))
 
-        var resp struct{
-		InsertUser models.User	`json:"insert_users_one"`
+	var resp struct {
+		InsertUser models.User `json:"insert_users_one"`
 	}
 
-	err:= Client.Run(context.Background(),req,&resp)
-	if err!= nil{
-		return models.User{},err
+	err := Client.Run(context.Background(), req, &resp)
+	if err != nil {
+		return models.User{}, err
 	}
-	return resp.InsertUser,err
+	return resp.InsertUser, err
 }
 
 func InserDoner(userID, faydaID, bloodType, dob, address, lastDonation string) (models.Donor, error) {
