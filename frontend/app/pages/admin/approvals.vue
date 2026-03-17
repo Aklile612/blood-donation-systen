@@ -12,8 +12,11 @@
         </div>
         <form class="space-y-4" @submit.prevent="registerHospital">
           <div class="space-y-2">
-            <label class="text-sm font-medium text-slate-700 dark:text-slate-300">User ID (from approved user)</label>
-            <input v-model="hospitalForm.user_id" type="text" class="w-full h-10 rounded-lg border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 pl-3 text-sm focus:ring-primary focus:border-primary" placeholder="UUID of user" required />
+            <label class="text-sm font-medium text-slate-700 dark:text-slate-300">User</label>
+            <select v-model="hospitalForm.user_id" class="w-full h-10 rounded-lg border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 pl-3 text-sm focus:ring-primary focus:border-primary" required>
+              <option value="" disabled>Select a user...</option>
+              <option v-for="u in availableUsers" :key="u.id" :value="u.id">{{ u.full_name }} ({{ u.email }})</option>
+            </select>
           </div>
           <div class="space-y-2">
             <label class="text-sm font-medium text-slate-700 dark:text-slate-300">Hospital Name</label>
@@ -44,8 +47,11 @@
         </div>
         <form class="space-y-4" @submit.prevent="registerBloodBank">
           <div class="space-y-2">
-            <label class="text-sm font-medium text-slate-700 dark:text-slate-300">User ID (from approved user)</label>
-            <input v-model="bbForm.user_id" type="text" class="w-full h-10 rounded-lg border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 pl-3 text-sm focus:ring-primary focus:border-primary" placeholder="UUID of user" required />
+            <label class="text-sm font-medium text-slate-700 dark:text-slate-300">User</label>
+            <select v-model="bbForm.user_id" class="w-full h-10 rounded-lg border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 pl-3 text-sm focus:ring-primary focus:border-primary" required>
+              <option value="" disabled>Select a user...</option>
+              <option v-for="u in availableUsers" :key="u.id" :value="u.id">{{ u.full_name }} ({{ u.email }})</option>
+            </select>
           </div>
           <div class="space-y-2">
             <label class="text-sm font-medium text-slate-700 dark:text-slate-300">Blood Bank Name</label>
@@ -161,6 +167,7 @@ const { apiFetch } = useApi()
 const approvalRequests = ref<any[]>([])
 const bloodBanks = ref<any[]>([])
 const hospitals = ref<any[]>([])
+const availableUsers = ref<any[]>([])
 
 // Hospital form
 const hospitalForm = ref({ user_id: '', name: '', address: '', contact_info: '' })
@@ -239,11 +246,13 @@ async function fetchData() {
         }
         blood_banks { id name }
         hospitals { id name }
+        users(order_by: {full_name: asc}) { id full_name email }
       }
     `)
     approvalRequests.value = data.approval_requests || []
     bloodBanks.value = data.blood_banks || []
     hospitals.value = data.hospitals || []
+    availableUsers.value = data.users || []
   } catch (e) {
     console.error('Approvals fetch error:', e)
   }
