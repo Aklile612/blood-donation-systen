@@ -1,6 +1,6 @@
 <template>
   <div class="space-y-6">
-    <!-- Quick Stats -->
+   
     <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
       <div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm flex items-center gap-4">
         <div class="size-12 rounded-xl bg-red-100 dark:bg-red-900/30 flex items-center justify-center">
