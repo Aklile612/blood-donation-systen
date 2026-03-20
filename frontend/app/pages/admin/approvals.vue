@@ -1,6 +1,6 @@
 <template>
   <div class="space-y-8">
-    <!-- Register New Section -->
+   
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
       <!-- Register Hospital -->
       <div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm p-6">
