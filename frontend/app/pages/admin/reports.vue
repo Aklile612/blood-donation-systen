@@ -218,4 +218,3 @@ async function fetchReports() {
 
 onMounted(fetchReports)
 </script>
-<!-- gogreen-2 -->
