@@ -10,3 +10,4 @@ export default defineNuxtRouteMiddleware((to) => {
   }
 })
 <!-- gogreen-11 -->
+<!-- gogreen-26 -->
