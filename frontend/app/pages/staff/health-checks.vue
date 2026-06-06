@@ -369,4 +369,3 @@ async function fetchData() {
 
 onMounted(fetchData)
 </script>
-<!-- gogreen-31 -->
