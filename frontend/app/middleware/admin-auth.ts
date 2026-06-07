@@ -9,4 +9,3 @@ export default defineNuxtRouteMiddleware((to) => {
     return navigateTo('/staff-login')
   }
 })
-<!-- gogreen-11 -->
