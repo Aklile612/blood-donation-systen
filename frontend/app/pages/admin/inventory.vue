@@ -122,3 +122,4 @@ async function fetchInventory() {
 
 onMounted(fetchInventory)
 </script>
+<!-- gogreen-48 -->
