@@ -48,4 +48,3 @@ const pageTitles: Record<string, string> = {
 
 const pageTitle = computed(() => pageTitles[route.path] || 'Admin Portal')
 </script>
-<!-- gogreen-58 -->
