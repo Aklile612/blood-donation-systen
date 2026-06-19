@@ -205,4 +205,3 @@ async function fetchHistory() {
 
 onMounted(fetchHistory)
 </script>
-<!-- gogreen-82 -->
