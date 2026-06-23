@@ -27,4 +27,3 @@ export const useGraphql = () => {
   return { query }
 }
 <!-- gogreen-53 -->
-<!-- gogreen-101 -->
