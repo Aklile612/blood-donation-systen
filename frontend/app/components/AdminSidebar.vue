@@ -97,4 +97,3 @@ function handleLogout() {
   navigateTo('/staff-login')
 }
 </script>
-<!-- gogreen-35 -->
