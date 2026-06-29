@@ -205,4 +205,3 @@ async function markAllRead() {
 
 onMounted(fetchNotifications)
 </script>
-<!-- gogreen-10 -->
