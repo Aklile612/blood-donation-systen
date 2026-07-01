@@ -238,4 +238,3 @@ const handleRegister = async () => {
   }
 }
 </script>
-<!-- gogreen-9 -->
