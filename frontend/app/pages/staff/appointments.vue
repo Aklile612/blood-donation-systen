@@ -203,4 +203,3 @@ async function fetchAppointments() {
 
 onMounted(fetchAppointments)
 </script>
-<!-- gogreen-128 -->
