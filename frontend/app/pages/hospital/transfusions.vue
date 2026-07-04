@@ -198,4 +198,3 @@ async function submitTransfusion() {
 
 onMounted(fetchData)
 </script>
-<!-- gogreen-145 -->
