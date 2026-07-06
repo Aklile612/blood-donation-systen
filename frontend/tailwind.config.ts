@@ -22,4 +22,3 @@ export default {
   },
 } satisfies Partial<Config>
 <!-- gogreen-132 -->
-<!-- gogreen-148 -->
