@@ -3,4 +3,3 @@
     <NuxtPage />
   </div>
 </template>
-<!-- gogreen-188 -->
