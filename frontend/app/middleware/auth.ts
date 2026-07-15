@@ -5,4 +5,3 @@ export default defineNuxtRouteMiddleware((to) => {
     return navigateTo('/login')
   }
 })
-<!-- gogreen-155 -->

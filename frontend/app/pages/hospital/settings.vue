@@ -107,5 +107,3 @@ function toggleTheme() {
   colorMode.preference = isDark.value ? 'light' : 'dark'
 }
 </script>
-<!-- gogreen-181 -->
-<!-- gogreen-187 -->

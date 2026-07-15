@@ -180,4 +180,3 @@ async function fetchNotifications() {
 
 onMounted(fetchNotifications)
 </script>
-<!-- gogreen-166 -->
