@@ -37,3 +37,30 @@ body {
   background-color: rgba(229, 56, 71, 0.1);
   color: #e53847;
 }
+
+/* ============================================================
+   Dark theme retune — warm the cool-slate darks to neutral
+   near-black so the whole app matches the black home page.
+   (Status badges like red-900/30, emerald-900/30 are left
+   alone; they carry meaning.)
+   ============================================================ */
+.dark body { background-color: #000; }
+
+/* Surfaces */
+.dark .dark\:bg-slate-900 { background-color: #121011 !important; }
+.dark .dark\:bg-slate-900\/80 { background-color: rgba(18, 16, 17, 0.8) !important; }
+.dark .dark\:bg-slate-900\/50 { background-color: rgba(18, 16, 17, 0.5) !important; }
+.dark .dark\:bg-slate-800 { background-color: #1b181a !important; }
+.dark .dark\:bg-slate-800\/50 { background-color: rgba(27, 24, 26, 0.5) !important; }
+.dark .dark\:bg-slate-700 { background-color: #272225 !important; }
+.dark .dark\:bg-slate-700\/50 { background-color: rgba(39, 34, 37, 0.5) !important; }
+.dark .dark\:bg-slate-700\/30 { background-color: rgba(39, 34, 37, 0.3) !important; }
+
+/* Borders */
+.dark .dark\:border-slate-800 { border-color: rgba(255, 255, 255, 0.07) !important; }
+.dark .dark\:border-slate-800\/50 { border-color: rgba(255, 255, 255, 0.05) !important; }
+.dark .dark\:border-slate-700 { border-color: rgba(255, 255, 255, 0.10) !important; }
+.dark .dark\:border-slate-700\/50 { border-color: rgba(255, 255, 255, 0.07) !important; }
+.dark .dark\:border-slate-700\/30 { border-color: rgba(255, 255, 255, 0.05) !important; }
+.dark .dark\:border-slate-600 { border-color: rgba(255, 255, 255, 0.14) !important; }
+.dark .dark\:border-slate-900 { border-color: rgba(255, 255, 255, 0.05) !important; }
