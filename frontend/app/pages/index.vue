@@ -6,10 +6,8 @@
       <div class="pointer-events-none fixed inset-0 z-0" aria-hidden="true">
         <BloodField3D />
       </div>
-      <!-- foreground: the main cell, in front of the type -->
-      <div class="pointer-events-none fixed inset-0 z-20" aria-hidden="true">
-        <BloodCell3D />
-      </div>
+      <!-- foreground: the main cell, in front of the type; it later dives into #journey -->
+      <BloodCell3D />
     </ClientOnly>
 
     <!-- Top bar -->
