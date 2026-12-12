@@ -11,6 +11,22 @@ export default defineNuxtConfig({
     cssPath: '~/assets/css/main.css',
   },
 
+  // pre-bundle the lazily imported three.js modules so the first page load
+  // doesn't trigger a dependency re-optimisation and break the 3D scenes
+  vite: {
+    optimizeDeps: {
+      include: [
+        'three',
+        'three/examples/jsm/math/ImprovedNoise.js',
+        'three/examples/jsm/environments/RoomEnvironment.js',
+        'three/examples/jsm/postprocessing/EffectComposer.js',
+        'three/examples/jsm/postprocessing/RenderPass.js',
+        'three/examples/jsm/postprocessing/UnrealBloomPass.js',
+        'three/examples/jsm/postprocessing/OutputPass.js',
+      ],
+    },
+  },
+
   colorMode: {
     classSuffix: '',
     preference: 'dark',
