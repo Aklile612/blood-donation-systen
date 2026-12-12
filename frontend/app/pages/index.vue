@@ -1,8 +1,13 @@
 <template>
   <div class="landing relative min-h-screen bg-black font-display text-white antialiased">
-    <!-- 3D blood cell — fixed, in front of hero type, behind the chrome -->
+    <!-- Hero 3D layers (fixed): a background field and the main cell -->
     <ClientOnly>
-      <div class="pointer-events-none fixed inset-0 z-20">
+      <!-- background: small cells drifting behind the headline -->
+      <div class="pointer-events-none fixed inset-0 z-0" aria-hidden="true">
+        <BloodField3D />
+      </div>
+      <!-- foreground: the main cell, in front of the type -->
+      <div class="pointer-events-none fixed inset-0 z-20" aria-hidden="true">
         <BloodCell3D />
       </div>
     </ClientOnly>
@@ -56,7 +61,7 @@
       <div class="pointer-events-none absolute inset-x-0 bottom-0 flex flex-col gap-8 px-6 pb-10 md:flex-row md:items-end md:justify-between md:px-10">
         <NuxtLink
           to="/register"
-          class="group pointer-events-auto inline-flex w-fit items-center gap-3 rounded-full border border-white/25 px-6 py-3.5 text-sm font-light uppercase tracking-[0.2em] text-white transition-colors hover:bg-white hover:text-black"
+          class="group pointer-events-auto inline-flex w-fit items-center gap-3 rounded-full border border-white/25 bg-black/50 px-6 py-3.5 backdrop-blur-sm text-sm font-light uppercase tracking-[0.2em] text-white transition-colors hover:bg-white hover:text-black"
         >
           <span class="text-primary transition-transform duration-300 group-hover:translate-x-1 group-hover:text-black">&rarr;</span>
           Join the mission
@@ -68,7 +73,7 @@
     </section>
 
     <!-- Statement + stats -->
-    <section id="why" class="relative z-10 border-t border-white/10 bg-black px-6 py-24 md:px-10 md:py-32">
+    <section id="why" class="relative z-30 border-t border-white/10 bg-black px-6 py-24 md:px-10 md:py-32">
       <div class="mx-auto max-w-5xl">
         <p class="max-w-3xl text-3xl font-extralight leading-snug tracking-tight text-white sm:text-4xl md:text-5xl">
           Someone needs blood every two seconds. BloodLink connects donors, blood banks, and hospitals so the right unit reaches the right patient in time.
@@ -82,8 +87,43 @@
       </div>
     </section>
 
+    <!-- Journey of a unit: pinned, scroll-driven flight through a vessel -->
+    <section id="journey" ref="journeyEl" class="relative z-30 h-[420vh] border-t border-white/10 bg-black">
+      <div class="sticky top-0 h-screen overflow-hidden">
+        <div class="absolute inset-0" aria-hidden="true">
+          <BloodJourney3D :progress="journeyProgress" />
+        </div>
+        <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_35%,rgba(0,0,0,0.8)_100%)]"></div>
+        <div class="pointer-events-none absolute inset-x-0 top-0 h-48 bg-gradient-to-b from-black/80 to-transparent"></div>
+        <div class="pointer-events-none absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-black/90 via-black/45 to-transparent"></div>
+
+        <div class="pointer-events-none absolute inset-x-0 top-0 px-6 pt-24 md:px-10">
+          <h2 class="text-sm font-light uppercase tracking-[0.3em] text-white/60">The journey of a unit</h2>
+          <p class="mt-3 max-w-xs text-sm font-light leading-relaxed text-white/40">Scroll to follow one donation from your arm to a patient's bedside.</p>
+        </div>
+
+        <div class="pointer-events-none absolute inset-x-0 bottom-0 px-6 pb-10 md:px-10 md:pb-14">
+          <Transition name="stage" mode="out-in">
+            <div :key="stage" class="max-w-xl">
+              <div class="text-sm font-light tracking-[0.2em]" :style="{ color: journey[stage]!.color }">0{{ stage + 1 }} / 05</div>
+              <h3 class="mt-3 text-6xl font-extralight uppercase leading-none tracking-tight text-white md:text-8xl">{{ journey[stage]!.title }}</h3>
+              <p class="mt-4 max-w-md text-base font-light leading-relaxed text-white/60">{{ journey[stage]!.body }}</p>
+            </div>
+          </Transition>
+          <ol class="mt-10 grid grid-cols-5 gap-3">
+            <li v-for="(s, i) in journey" :key="s.title">
+              <div class="h-px w-full bg-white/15">
+                <div class="h-px" :style="{ width: segmentFill(i) + '%', background: s.color, boxShadow: `0 0 8px ${s.color}` }"></div>
+              </div>
+              <div class="mt-3 text-[10px] uppercase tracking-[0.2em] transition-colors duration-300 md:text-xs" :class="i === stage ? 'text-white' : 'text-white/35'">{{ s.title }}</div>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
     <!-- How it works -->
-    <section id="how" class="relative z-10 border-t border-white/10 bg-black px-6 py-24 md:px-10 md:py-32">
+    <section id="how" class="relative z-30 border-t border-white/10 bg-black px-6 py-24 md:px-10 md:py-32">
       <div class="mx-auto max-w-5xl">
         <h2 class="text-sm font-light uppercase tracking-[0.3em] text-white/50">How it works</h2>
         <div class="mt-12 divide-y divide-white/10 border-y border-white/10">
@@ -97,7 +137,7 @@
     </section>
 
     <!-- For everyone -->
-    <section id="roles" class="relative z-10 border-t border-white/10 bg-black px-6 py-24 md:px-10 md:py-32">
+    <section id="roles" class="relative z-30 border-t border-white/10 bg-black px-6 py-24 md:px-10 md:py-32">
       <div class="mx-auto max-w-5xl">
         <h2 class="text-sm font-light uppercase tracking-[0.3em] text-white/50">Built for everyone in the chain</h2>
         <div class="mt-12 grid gap-px overflow-hidden rounded-sm bg-white/10 md:grid-cols-3">
@@ -115,24 +155,32 @@
       </div>
     </section>
 
-    <!-- CTA -->
-    <section class="relative z-10 border-t border-white/10 bg-black px-6 py-28 text-center md:px-10 md:py-40">
-      <div class="mx-auto max-w-3xl">
-        <p class="text-4xl font-extralight leading-tight tracking-tight text-white sm:text-5xl md:text-6xl">
-          One donation can save<br />up to <span class="text-primary">three lives.</span>
-        </p>
-        <NuxtLink
-          to="/register"
-          class="group mt-12 inline-flex items-center gap-3 rounded-full border border-white/25 px-8 py-4 text-sm font-light uppercase tracking-[0.2em] text-white transition-colors hover:bg-white hover:text-black"
-        >
-          <span class="text-primary transition-transform duration-300 group-hover:translate-x-1 group-hover:text-black">&rarr;</span>
-          Become a donor
-        </NuxtLink>
+    <!-- CTA with 3D drop -->
+    <section class="relative z-30 border-t border-white/10 bg-black px-6 py-20 md:px-10 md:py-28">
+      <div class="mx-auto grid max-w-5xl items-center gap-8 md:grid-cols-2 md:gap-12">
+        <div class="relative h-[26rem] md:order-last md:h-[34rem]" aria-hidden="true">
+          <BloodDrop3D />
+        </div>
+        <div class="text-center md:text-left">
+          <p class="text-4xl font-extralight leading-tight tracking-tight text-white sm:text-5xl md:text-6xl">
+            One donation can save up to <span class="whitespace-nowrap text-primary">three lives.</span>
+          </p>
+          <p class="mx-auto mt-6 max-w-sm text-sm font-light leading-relaxed text-white/50 md:mx-0">
+            A single unit is separated into red cells, plasma, and platelets, and each can go to a different patient.
+          </p>
+          <NuxtLink
+            to="/register"
+            class="group mt-10 inline-flex items-center gap-3 rounded-full border border-white/25 px-8 py-4 text-sm font-light uppercase tracking-[0.2em] text-white transition-colors hover:bg-white hover:text-black"
+          >
+            <span class="text-primary transition-transform duration-300 group-hover:translate-x-1 group-hover:text-black">&rarr;</span>
+            Become a donor
+          </NuxtLink>
+        </div>
       </div>
     </section>
 
     <!-- Footer -->
-    <footer class="relative z-10 border-t border-white/10 bg-black px-6 py-10 md:px-10">
+    <footer class="relative z-30 border-t border-white/10 bg-black px-6 py-10 md:px-10">
       <div class="mx-auto flex max-w-5xl flex-col items-center justify-between gap-6 md:flex-row">
         <span class="text-base font-light uppercase tracking-[0.35em]">Bloodlink<sup class="ml-0.5 text-[0.6em] tracking-normal text-white/60">&copy;</sup></span>
         <div class="flex items-center gap-8 text-xs font-light uppercase tracking-[0.2em] text-white/50">
@@ -165,6 +213,32 @@ const stats = [
   { value: '< 30 min', label: 'Avg. request match' },
 ]
 
+const journey = [
+  { title: 'Donate', color: '#e53847', body: 'A donor gives one unit, about 450 ml, at a partner blood bank.' },
+  { title: 'Screen', color: '#ff8a8a', body: 'Every unit is tested for blood type and infections before anyone can use it.' },
+  { title: 'Store', color: '#7aa2ff', body: 'Safe units are refrigerated and tracked in inventory by type and expiry.' },
+  { title: 'Match', color: '#f2b84b', body: 'A hospital requests a type and urgency, and the right unit is matched.' },
+  { title: 'Transfuse', color: '#ff3b4f', body: 'The unit reaches the patient, and the transfusion is recorded against it.' },
+]
+
+// how far through the pinned journey section the reader has scrolled (0..1)
+const journeyEl = ref<HTMLElement | null>(null)
+const journeyProgress = ref(0)
+const stage = computed(() => Math.min(4, Math.floor(journeyProgress.value * 5)))
+const segmentFill = (i: number) => Math.min(1, Math.max(0, journeyProgress.value * 5 - i)) * 100
+const updateJourney = () => {
+  const el = journeyEl.value
+  if (!el) return
+  const r = el.getBoundingClientRect()
+  const total = r.height - window.innerHeight
+  journeyProgress.value = total > 0 ? Math.min(1, Math.max(0, -r.top / total)) : 0
+}
+onMounted(() => {
+  updateJourney()
+  window.addEventListener('scroll', updateJourney, { passive: true })
+  window.addEventListener('resize', updateJourney)
+})
+
 const steps = [
   { title: 'Register and check eligibility', body: 'Create your profile and answer a few health questions to see if you can donate today.' },
   { title: 'Book an appointment', body: 'Pick a blood bank and a time that suits you. We handle the reminders.' },
@@ -177,7 +251,11 @@ const roles = [
   { icon: 'inventory_2', title: 'Blood banks', items: ['Manage donors, health checks, appointments', 'Track inventory and flag unsafe units', 'Fulfil hospital requests in order'] },
 ]
 
-onBeforeUnmount(() => { if (import.meta.client) document.body.classList.remove('bg-black') })
+onBeforeUnmount(() => {
+  window.removeEventListener('scroll', updateJourney)
+  window.removeEventListener('resize', updateJourney)
+  if (import.meta.client) document.body.classList.remove('bg-black')
+})
 </script>
 
 <style scoped>
@@ -186,7 +264,16 @@ onBeforeUnmount(() => { if (import.meta.client) document.body.classList.remove('
 .menu-enter-from,
 .menu-leave-to { opacity: 0; transform: translateY(-1rem); }
 
+.stage-enter-active,
+.stage-leave-active { transition: opacity 0.35s ease, transform 0.35s ease, filter 0.35s ease; }
+.stage-enter-from { opacity: 0; transform: translateY(12px); filter: blur(6px); }
+.stage-leave-to { opacity: 0; transform: translateY(-12px); filter: blur(6px); }
+
 @media (prefers-reduced-motion: reduce) {
+  .stage-enter-active,
+  .stage-leave-active { transition: opacity 0.2s ease; }
+  .stage-enter-from,
+  .stage-leave-to { transform: none; filter: none; }
   .menu-enter-active,
   .menu-leave-active { transition: opacity 0.2s ease; }
   .menu-enter-from,
